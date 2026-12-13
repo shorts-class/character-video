@@ -92,7 +92,7 @@ button:focus-visible,input:focus-visible,label.btn:focus-within{outline:4px soli
 
   <div class="pane" data-p="4">
     <h2>🎉 완성하기</h2>
-    <p>오프닝과 세 장면, 끝 인사가 이어진 12초 영상을 만들어요. 왼쪽 화면에서 전체 이야기를 미리 볼 수 있어요.</p>
+    <p>오프닝과 세 장면, 끝 인사가 이어진 12초 영상을 만들어요. 왼쪽 화면에는 끝 화면이 보여요.</p>
     <div class="box2"><h3>🎨 끝 배경</h3><div class="chips" id="ebg"></div></div>
     <div class="box2"><h3>🔔 마지막 끝 글씨 <small style="font-size:15px">(구독, 좋아요, 알림설정 등)</small></h3><div id="cardEnd" style="display:grid;gap:10px"></div></div>
     <style>.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.sum div{background:var(--card);border:3px solid var(--line);border-radius:14px;padding:8px;text-align:center;font-size:14px}.sum b{display:block;font:18px Jua,sans-serif}.sum span{font-size:28px}</style>
@@ -165,7 +165,8 @@ function ch(x,y,s,rot=0,sx=1,sy=1){if(s<=1)return;const c=CUR||st.char,[w,h]=dim
 const gy=s=>SY-dims(s)[1]/2;
 function cropAlpha(c){const x=c.getContext('2d'),d=x.getImageData(0,0,c.width,c.height).data;let a=c.width,b=c.height,e=-1,f=-1;for(let y=0;y<c.height;y++)for(let i=0;i<c.width;i++)if(d[(y*c.width+i)*4+3]>12){if(i<a)a=i;if(i>e)e=i;if(y<b)b=y;if(y>f)f=y}
  if(e<0)return null;const m=6;a=Math.max(0,a-m);b=Math.max(0,b-m);e=Math.min(c.width-1,e+m);f=Math.min(c.height-1,f+m);const o=document.createElement('canvas');o.width=e-a+1;o.height=f-b+1;o.getContext('2d').drawImage(c,a,b,o.width,o.height,0,0,o.width,o.height);return o}
-function sampleChar(){const c=document.createElement('canvas');c.width=c.height=320;const x=c.getContext('2d');x.font='270px '+EF;x.textAlign='center';x.textBaseline='middle';x.fillText('🦖',160,170);return cropAlpha(c)||c}
+function sampleChar(ch='🦖'){const c=document.createElement('canvas');c.width=c.height=320;const x=c.getContext('2d');x.font='270px '+EF;x.textAlign='center';x.textBaseline='middle';x.fillText(ch,160,170);return cropAlpha(c)||c}
+const PRESETS=[{i:'🦖',n:'공룡'},{i:'🐱',n:'고양이'},{i:'🐶',n:'강아지'},{i:'🐰',n:'토끼'},{i:'🐼',n:'판다'},{i:'🦄',n:'유니콘'},{i:'🤖',n:'로봇'},{i:'👻',n:'유령'},{i:'🐸',n:'개구리'}];
 st.char=sampleChar();
 
 /* 사진 배경 지우기 */
@@ -186,8 +187,9 @@ function cutout(img,tol,on){const M=640,k=Math.min(1,M/Math.max(img.width,img.he
 /* 주인공/장면 그림 만들기 (사진 또는 직접 그리기) */
 const COLS=['#1d1a33','#ffffff','#9ca3af','#ff5a5f','#ff9f1c','#ffd23f','#2ec27e','#2f9bff','#8e5cf6','#ff7ac6','#ffc9a3','#8a5a33'];
 function makeEditor(root,useText,onSet,onReset){
- root.innerHTML=`<div class="row"><button class="btn tP" aria-pressed="true">📷 사진으로</button><button class="btn plain tD" aria-pressed="false">🖍️ 직접 그리기</button></div>
- <div class="pBox" style="display:grid;gap:12px"><div class="row"><label class="btn red">📷 사진 찍기<input type="file" accept="image/*" capture="environment" class="fC"></label><label class="btn blue">🖼️ 사진 고르기<input type="file" accept="image/*" class="fP"></label></div>
+ root.innerHTML=`<div class="row"><button class="btn tC" aria-pressed="true">🧸 캐릭터 고르기</button><button class="btn plain tP" aria-pressed="false">📷 사진으로</button><button class="btn plain tD" aria-pressed="false">🖍️ 직접 그리기</button></div>
+ <div class="cBox chips">${PRESETS.map((o,i)=>`<button class="chip pc" data-i="${i}" aria-pressed="false"><span class="i">${o.i}</span>${o.n}</button>`).join('')}</div>
+ <div class="pBox" style="display:none;gap:12px"><div class="row"><label class="btn red">📷 사진 찍기<input type="file" accept="image/*" capture="environment" class="fC"></label><label class="btn blue">🖼️ 사진 고르기<input type="file" accept="image/*" class="fP"></label></div>
  <div class="tip">💡 <b>흰 종이에 사인펜으로 진하고 크게</b> 그리면 배경이 깔끔하게 지워져요.</div>
  <label style="display:flex;align-items:center;gap:10px;font-size:17px"><input type="checkbox" class="cutOn" checked style="width:24px;height:24px"> 배경 지우기</label>
  <label style="display:grid;gap:4px;font-size:15px">지우는 세기 <input type="range" class="tol" min="15" max="120" value="55" style="width:100%;height:32px"></label></div>
@@ -210,8 +212,10 @@ function makeEditor(root,useText,onSet,onReset){
  q('.undo').onclick=()=>{strokes.pop();redraw()};q('.clr').onclick=()=>{strokes=[];redraw()};
  q('.use').onclick=()=>{const c=cropAlpha(pad);if(!c){hintSet('먼저 그림을 그려 주세요!');return}src=null;onSet(c)};
  if(onReset)q('.reset').onclick=()=>{src=null;onReset()};
- const tab=p=>{q('.pBox').style.display=p?'grid':'none';q('.dBox').style.display=p?'none':'grid';q('.tP').className='btn tP'+(p?'':' plain');q('.tD').className='btn tD'+(p?' plain':'');q('.tP').setAttribute('aria-pressed',p);q('.tD').setAttribute('aria-pressed',!p)};
- q('.tP').onclick=()=>tab(true);q('.tD').onclick=()=>tab(false)}
+ const tab=m=>{for(const[k,b,cls]of[['c','.cBox','tC'],['p','.pBox','tP'],['d','.dBox','tD']]){q(b).style.display=m===k?'grid':'none';q('.'+cls).className='btn '+cls+(m===k?'':' plain');q('.'+cls).setAttribute('aria-pressed',m===k)}};
+ q('.tC').onclick=()=>tab('c');q('.tP').onclick=()=>tab('p');q('.tD').onclick=()=>tab('d');
+ const cb=q('.cBox');cb.addEventListener('click',e=>{const b=e.target.closest('.pc');if(!b)return;for(const x of cb.children)x.setAttribute('aria-pressed',x===b);src=null;onSet(sampleChar(PRESETS[+b.dataset.i].i))});
+ if(onReset)q('.reset').addEventListener('click',()=>{for(const x of cb.children)x.setAttribute('aria-pressed','false')})}
 
 /* 글씨 + 색 + 스티커 꾸미기 */
 function cardEditor(root,card,onCh){
@@ -223,7 +227,7 @@ function cardEditor(root,card,onCh){
  root.querySelectorAll('.sk').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.i,k=card.st.indexOf(i);if(k<0)card.st.push(i);else card.st.splice(k,1);b.setAttribute('aria-pressed',k<0);onCh()}))}
 cardEditor($('cardOpen'),st.open,()=>restart());
 
-cardEditor($('cardEnd'),st.end,()=>{t0=performance.now()-(st.step===4?END*1000:0)});
+cardEditor($('cardEnd'),st.end,()=>restart());
 
 /* ---------- 배경 ---------- */
 const BG={
@@ -357,7 +361,7 @@ function renderSteps(){$('steps').innerHTML=STEPS.map(([b,n],i)=>`<button data-s
  document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',+p.dataset.p===st.step));
  $('prev').disabled=st.step===0;$('next').style.visibility=st.step===4?'hidden':'visible';$('next').textContent=st.step===3?'완성하러 가기 →':'다음 →';
  if(st.step===4)renderSum();
- hintSet(st.step===0?'오프닝 미리보기예요.':st.step<4?`장면 ${st.step} 미리보기예요.`:'전체 12초 이야기 미리보기예요.');restart()}
+ hintSet(st.step===0?'오프닝 미리보기예요.':st.step<4?`장면 ${st.step} 미리보기예요.`:'끝 화면 미리보기예요.');restart()}
 function go(n){if(busy)return;st.step=Math.max(0,Math.min(4,n));renderSteps();window.scrollTo({top:document.querySelector('.panel').offsetTop-10,behavior:'smooth'})}
 $('steps').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.step)});
 $('prev').onclick=()=>go(st.step-1);$('next').onclick=()=>go(st.step+1);
@@ -371,7 +375,7 @@ let mode='preview',t0=performance.now(),recStart=0,busy=false;
 function restart(){t0=performance.now()}
 function frame(now){let t;
  if(mode==='rec'){t=Math.max(0,(now-recStart)/1000);$('prog').style.width=Math.min(100,t/DUR*100)+'%';if(t>=DUR+.15){finish();t=DUR}}
- else{const e=Math.max(0,(now-t0)/1000);if(st.step===4)t=e%DUR;else if(st.step===0)t=Math.min(e%(OP+1),OP-.001);else{const k=st.step-1;t=OP+k*L+Math.min(e%(L+.5),L-.001)}}
+ else{const e=Math.max(0,(now-t0)/1000);if(st.step===4)t=END+Math.min(e%(DUR-END+.8),DUR-END-.001);else if(st.step===0)t=Math.min(e%(OP+1),OP-.001);else{const k=st.step-1;t=OP+k*L+Math.min(e%(L+.5),L-.001)}}
  draw(Math.min(t,DUR-.001));requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
 if(document.fonts&&document.fonts.load)document.fonts.load('40px Jua').catch(()=>{});
@@ -430,7 +434,7 @@ $('save').onclick=async()=>{if(!blob)return;
 
 function bgChips(el,card,onPick){$(el).innerHTML=OBG.map((o,i)=>`<button class="chip ob" data-o="${i}" aria-pressed="${card.bg===i}"><span class="i">${o.i}</span>${o.name}</button>`).join('');
  $(el).addEventListener('click',e=>{const b=e.target.closest('.ob');if(!b)return;card.bg=+b.dataset.o;for(const x of $(el).children)x.setAttribute('aria-pressed',x===b);onPick()})}
-bgChips('obg',st.open,()=>restart());bgChips('ebg',st.end,()=>{t0=performance.now()-(st.step===4?END*1000:0)});
+bgChips('obg',st.open,()=>restart());bgChips('ebg',st.end,()=>restart());
 renderScenes();renderSteps();
 }
 </script>
