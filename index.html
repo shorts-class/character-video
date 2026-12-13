@@ -43,6 +43,7 @@ main{max-width:1240px;margin:0 auto;padding:18px 16px 0;display:grid;gap:22px}
   <div class="wrap"><canvas id="cv" width="540" height="960" aria-label="영상 미리보기"></canvas><div class="count" id="count">3</div><div class="badge" id="badge">● 녹화 중</div></div>
   <div class="bar" aria-hidden="true"><i id="prog"></i></div>
   <p class="hint" id="hint"></p>
+  <div class="edbar" id="edbar" hidden><p id="edmsg">👆 화면 속 글씨나 스티커를 눌러서 고른 뒤, 끌어서 옮기고 크기를 바꿔요.</p><div class="row"><button class="btn plain" id="szDn">－ 작게</button><button class="btn plain" id="szUp">＋ 크게</button><button class="btn plain" id="szReset">↺ 제자리</button></div></div>
 </section>
 
 <style>
@@ -128,9 +129,9 @@ const cv=$('cv'),ctx=cv.getContext('2d');
 const BGS=[{id:'park',name:'공원',i:'🌳'},{id:'school',name:'교실',i:'🏫'},{id:'sea',name:'바닷속',i:'🌊'},{id:'space',name:'우주',i:'🌌'},{id:'volcano',name:'화산',i:'🌋'},{id:'snow',name:'눈 오는 밤',i:'❄️'},{id:'city',name:'노을 도시',i:'🌆'},{id:'themepark',name:'놀이공원',i:'🎡'},{id:'candy',name:'캔디 나라',i:'🍭'}];
 const ACTS=[{id:'appear',name:'짜잔 등장',i:'✨'},{id:'bounce',name:'통통 점프',i:'🦘'},{id:'fly',name:'슝 날기',i:'💨'},{id:'giant',name:'쑥쑥 거대화',i:'⬆️'},{id:'clone',name:'분신술',i:'👯'},{id:'dance',name:'신나는 춤',i:'🕺'},{id:'spin',name:'빙글빙글',i:'🌀'},{id:'scared',name:'덜덜 깜짝',i:'😱'},{id:'rain',name:'우르르 비',i:'🌧️'},{id:'magic',name:'펑 사라지기',i:'💥'},{id:'rocket',name:'로켓 발사',i:'🚀'},{id:'zap',name:'번개 파워',i:'⚡'}];
 const SC_NAME=['시작','사건','끝'],SC_HINT=['주인공이 처음 나오는 장면이에요. 어디서 어떻게 등장할까요?','무슨 일이 생길까요? 이야기가 가장 재미있어지는 장면이에요.','이야기를 어떻게 끝낼까요? 깜짝 놀랄 마무리를 골라 봐요.'];
-const st={step:0,char:null,scenes:[{bg:0,act:0,cap:'',img:null},{bg:4,act:3,cap:'',img:null},{bg:3,act:9,cap:'',img:null}],
- open:{bg:0,lines:['','',''],ph:['예: 슈퍼 감자의','예: 대모험!','이야기 스타트!'],color:2,st:[3,4]},
- end:{bg:3,lines:['구독!','좋아요!','알림설정!'],ph:['예: 구독!','예: 좋아요!','예: 알림설정!'],color:0,st:[0,1,2]}};
+const st={step:0,char:null,scenes:[{bg:0,act:0,cap:['',''],img:null},{bg:4,act:3,cap:['',''],img:null},{bg:3,act:9,cap:['',''],img:null}],
+ open:{pos:{},bg:0,lines:['','',''],ph:['예: 슈퍼 감자의','예: 대모험!','이야기 스타트!'],color:2,st:[3,4]},
+ end:{pos:{},bg:3,lines:['구독!','좋아요!','알림설정!'],ph:['예: 구독!','예: 좋아요!','예: 알림설정!'],color:0,st:[0,1,2]}};
 const STK=[{i:'👍',n:'좋아요'},{i:'🔔',n:'알림'},{i:'❤️',n:'하트'},{i:'⭐',n:'별'},{i:'🎉',n:'빵빠레'},{i:'🔥',n:'불꽃'},{i:'😎',n:'멋짐'},{i:'🌈',n:'무지개'},{i:'👑',n:'왕관'},{i:'🍀',n:'행운'},{i:'💯',n:'백점'},{i:'🎁',n:'선물'}];
 const TCOL=[{n:'알록달록',v:'rainbow'},{n:'흰색',v:'#ffffff'},{n:'빨강',v:'#ff5a5f'},{n:'노랑',v:'#ffd23f'},{n:'초록',v:'#7cff7a'},{n:'하늘',v:'#5ad1ff'},{n:'분홍',v:'#ff9ff3'},{n:'주황',v:'#ff9f1c'},{n:'보라',v:'#b18cff'},{n:'금색',v:'#ffb703'},{n:'민트',v:'#3ee0c0'},{n:'갈색',v:'#c08552'}];
 const RB=['#ff5a5f','#ffd23f','#5ad1ff','#7cff7a','#ff9ff3'];
@@ -220,9 +221,9 @@ function cardEditor(root,card,onCh){
  root.innerHTML=`<div class="lines">${[0,1,2].map(i=>`<input class="txt" data-l="${i}" maxlength="12" placeholder="${card.ph[i]}" autocomplete="off">`).join('')}</div>
  <h3>글씨 색</h3><div class="cols tc">${TCOL.map((c,i)=>`<button data-c="${i}" aria-label="${c.n}" title="${c.n}" aria-pressed="${card.color===i}" style="background:${c.v==='rainbow'?'conic-gradient(#ff5a5f,#ffd23f,#7cff7a,#5ad1ff,#ff9ff3,#ff5a5f)':c.v}"></button>`).join('')}</div>
  <h3>스티커 <small style="font-size:15px">(여러 개 골라도 돼요)</small></h3><div class="chips">${STK.map((o,i)=>`<button class="chip sk" data-i="${i}" aria-pressed="${card.st.includes(i)}"><span class="i">${o.i}</span>${o.n}</button>`).join('')}</div>`;
- root.querySelectorAll('[data-l]').forEach(inp=>{inp.value=card.lines[+inp.dataset.l];inp.addEventListener('input',()=>{card.lines[+inp.dataset.l]=inp.value;onCh()})});
+ root.querySelectorAll('[data-l]').forEach(inp=>{inp.value=card.lines[+inp.dataset.l];inp.addEventListener('input',()=>{card.lines[+inp.dataset.l]=inp.value;sel=inp.value.trim()?{c:card,k:'l'+inp.dataset.l}:null;onCh();updBar()})});
  const tc=root.querySelector('.tc');tc.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;card.color=+b.dataset.c;for(const x of tc.children)x.setAttribute('aria-pressed',x===b);onCh()});
- root.querySelectorAll('.sk').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.i,k=card.st.indexOf(i);if(k<0)card.st.push(i);else card.st.splice(k,1);b.setAttribute('aria-pressed',k<0);onCh()}))}
+ root.querySelectorAll('.sk').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.i,k=card.st.indexOf(i);if(k<0){card.st.push(i);sel={c:card,k:'s'+i}}else{card.st.splice(k,1);if(sel&&sel.k==='s'+i)sel=null}b.setAttribute('aria-pressed',k<0);onCh();updBar()}))}
 cardEditor($('cardOpen'),st.open,()=>restart());
 
 cardEditor($('cardEnd'),st.end,()=>restart());
@@ -311,8 +312,8 @@ function shake(id,a){switch(id){
  case'zap':return[.5,1.05,1.6].some(h=>a>=h&&a<h+.2)?22:0;
  default:return 0}}
 
-function caption(txt){if(!txt)return;let z=44;ctx.font=z+'px '+JF;while(ctx.measureText(txt).width>W-100&&z>24){z-=2;ctx.font=z+'px '+JF}
- const w=ctx.measureText(txt).width+48,x=(W-w)/2;ctx.fillStyle='rgba(255,255,255,.93)';ctx.beginPath();ctx.roundRect?ctx.roundRect(x,856,w,72,20):ctx.rect(x,856,w,72);ctx.fill();ctx.fillStyle='#1d1a33';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(txt,W/2,893)}
+function caption(cap){const ls=cap.map(x=>x.trim()).filter(Boolean);if(!ls.length)return;let z=44;ctx.font=z+'px '+JF;const mw=()=>Math.max(...ls.map(l=>ctx.measureText(l).width));while(mw()>W-100&&z>24){z-=2;ctx.font=z+'px '+JF}
+ const lh=z*1.3,h=ls.length*lh+28,w=mw()+48,x=(W-w)/2,y=928-h;ctx.fillStyle='rgba(255,255,255,.93)';ctx.beginPath();ctx.roundRect?ctx.roundRect(x,y,w,h,20):ctx.rect(x,y,w,h);ctx.fill();ctx.fillStyle='#1d1a33';ctx.textAlign='center';ctx.textBaseline='middle';ls.forEach((l,i)=>ctx.fillText(l,W/2,y+14+lh*(i+.5)))}
 const nm=()=>'내 캐릭터';
 function drawScene(k,a){const s=st.scenes[k],id=ACTS[s.act].id,sh=shake(id,a);ctx.save();CUR=null;for(let j=k;j>=0&&!CUR;j--)CUR=st.scenes[j].img;CUR=CUR||st.char;
  if(sh){ctx.translate(W/2,H/2);ctx.scale(1.04,1.04);ctx.translate(-W/2+(Math.random()-.5)*sh,-H/2+(Math.random()-.5)*sh)}
@@ -320,7 +321,13 @@ function drawScene(k,a){const s=st.scenes[k],id=ACTS[s.act].id,sh=shake(id,a);ct
 const cardLines=(c,fb)=>{const l=c.lines.map(x=>x.trim()).filter(Boolean);return l.length?l:fb};
 const lineCol=(c,i)=>{const v=TCOL[c.color].v;return v==='rainbow'?RB[i%RB.length]:v};
 function fitWord(t,x,y,max,col,a){ctx.font=max+'px '+JF;const w=ctx.measureText(t).width*1.12;const z=Math.max(30,Math.min(max,Math.floor(max*(W-60)/Math.max(1,w))));word(t,x,y,z,col,a)}
-function stickers(c,e,t,delay){c.st.forEach((si,j)=>{const[x,y]=SLOTS[j%SLOTS.length],sc=pop(e-delay-j*.08);if(!sc)return;ctx.save();ctx.translate(x,y+Math.sin(t*3+j)*6);ctx.rotate(Math.sin(t*2.5+j*1.3)*.18);ctx.scale(sc,sc);emo(STK[si].i,0,0,84);ctx.restore()})}
+let hits=[],sel=null;
+const posOf=(c,k,dx,dy)=>c.pos[k]||{x:dx,y:dy,s:1};
+function reg(c,k,x,y,w,h){if(mode!=='rec')hits.push({c,k,x,y,w,h})}
+function stickers(c,e,t,delay){c.st.forEach((si,j)=>{const[dx,dy]=SLOTS[j%SLOTS.length],k='s'+si,p=posOf(c,k,dx,dy),sc=pop(e-delay-j*.08),z=84*p.s;reg(c,k,p.x,p.y,z*1.2,z*1.2);if(!sc)return;ctx.save();ctx.translate(p.x,p.y+Math.sin(t*3+j)*6);ctx.rotate(Math.sin(t*2.5+j*1.3)*.18);ctx.scale(sc,sc);emo(STK[si].i,0,0,z);ctx.restore()})}
+function cardText(c,fb,max,gap,e,d0,dstep){let arr=c.lines.map((l,i)=>({k:'l'+i,t:l.trim()})).filter(o=>o.t);if(!arr.length)arr=fb.map((t,i)=>({k:'f'+i,t}));
+ const y0=480-(arr.length-1)*gap/2;arr.forEach((o,i)=>{const p=posOf(c,o.k,CX,y0+i*gap);ctx.font=max+'px '+JF;const w0=ctx.measureText(o.t).width*1.12,z=Math.max(30,Math.min(max,Math.floor(max*(W-60)/Math.max(1,w0))))*p.s;
+  ctx.font=z+'px '+JF;reg(c,o.k,p.x,p.y,ctx.measureText(o.t).width*1.15+z*.3,z*1.25);word(o.t,p.x,p.y,z,lineCol(c,i),e-d0-i*dstep)})}
 const OBG=[{name:'햇살',i:'☀️'},{name:'파란 하늘',i:'☁️'},{name:'분홍 물방울',i:'🩷'},{name:'밤하늘',i:'🌙'},{name:'민트 줄무늬',i:'🟩'},{name:'무지개',i:'🌈'},{name:'보라 반짝',i:'✨'},{name:'주황 체크',i:'🟧'},{name:'하트',i:'💕'}];
 function openBG(n,t){
  if(n===0){ctx.fillStyle='#ffd23f';ctx.fillRect(0,0,W,H);ctx.save();ctx.translate(CX,480);ctx.rotate(t*.5);ctx.fillStyle='#ffe680';for(let i=0;i<12;i++){ctx.rotate(Math.PI/6);ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(-110,-1300);ctx.lineTo(110,-1300);ctx.fill()}ctx.restore()}
@@ -333,29 +340,30 @@ function openBG(n,t){
  else if(n===7){ctx.fillStyle='#ffc46b';ctx.fillRect(0,0,W,H);ctx.fillStyle='#ff9f1c';const o=(t*30)%120;for(let y=-120;y<H;y+=60)for(let x=-120;x<W;x+=60)if(((x+y)/60)%2===0)ctx.fillRect(x+o,y+o,60,60)}
  else{grad('#ff7a9a','#ffd1dc');for(let i=0;i<14;i++){const y=((i*137-t*90)%1100+1100)%1100-60,x=(i*97)%W;ctx.globalAlpha=.55;emo('💗',x+Math.sin(t*2+i)*20,y,40+(i%3)*18)}ctx.globalAlpha=1}}
 function drawOpening(t){openBG(st.open.bg,t);
- stickers(st.open,t,t,.35);
- let ls=st.open.lines.map(x=>x.trim());if(!ls[0]&&!ls[1]&&!ls[2])ls[0]='나의 이야기';ls=ls.filter(Boolean);
- const y0=480-(ls.length-1)*68;ls.forEach((l,i)=>fitWord(l,CX,y0+i*136,112,lineCol(st.open,i),t-.15-i*.2))}
+ stickers(st.open,t,t,.35);cardText(st.open,['나의 이야기'],112,136,t,.15,.2)}
 function drawEnding(t){const e=t-END;openBG(st.end.bg,t);
- stickers(st.end,e,t,.6);
- const ls=cardLines(st.end,['구독!','좋아요!','알림설정!']),y0=480-(ls.length-1)*70;ls.forEach((l,i)=>fitWord(l,CX,y0+i*140,124,lineCol(st.end,i),e-.15-i*.25));
+ stickers(st.end,e,t,.6);cardText(st.end,['구독!','좋아요!','알림설정!'],124,140,e,.15,.25);
  if(e<.25){ctx.fillStyle=`rgba(255,255,255,${1-e/.25})`;ctx.fillRect(0,0,W,H)}}
-function draw(t){ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);
+const editCard=()=>st.step===0?st.open:st.step===4?st.end:null;
+function drawSel(){const c=editCard();if(!sel||!c||sel.c!==c||mode==='rec')return;const h=hits.find(h=>h.c===c&&h.k===sel.k);if(!h)return;
+ ctx.save();ctx.lineWidth=4;ctx.setLineDash([12,8]);ctx.strokeStyle='#fff';ctx.strokeRect(h.x-h.w/2,h.y-h.h/2,h.w,h.h);ctx.strokeStyle='#0071e3';ctx.lineDashOffset=10;ctx.strokeRect(h.x-h.w/2,h.y-h.h/2,h.w,h.h);ctx.restore()}
+function draw(t){hits=[];ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);
  if(t<OP){drawOpening(t)}
  else{const k=Math.min(2,Math.floor((t-OP)/L)),a=t-OP-k*L;drawScene(k,Math.min(a,L+.6));
-  if(t<END)caption(st.scenes[k].cap.trim());else drawEnding(t);
+  if(t<END)caption(st.scenes[k].cap);else drawEnding(t);
   if(a<.2&&t<END){ctx.fillStyle=`rgba(255,255,255,${1-a/.2})`;ctx.fillRect(0,0,W,H)}}
- if(t<.25){ctx.fillStyle=`rgba(255,255,255,${1-t/.25})`;ctx.fillRect(0,0,W,H)}}
+ if(t<.25){ctx.fillStyle=`rgba(255,255,255,${1-t/.25})`;ctx.fillRect(0,0,W,H)}
+ drawSel()}
 
 /* ---------- 단계 화면 ---------- */
 const STEPS=[['🎬','오프닝'],['1','시작'],['2','사건'],['3','끝'],['🎉','완성']];
 function chipHTML(arr,g,k,v){return arr.map((o,i)=>`<button class="chip" data-g="${g}" data-s="${k}" data-k="${i}" aria-pressed="${v===i}"><span class="i">${o.i}</span>${o.name}</button>`).join('')}
 function renderScenes(){for(let k=0;k<3;k++){const p=document.querySelector(`.pane[data-p="${k+1}"]`),s=st.scenes[k];
- p.innerHTML=`<h2>장면 ${k+1} · ${SC_NAME[k]}</h2><p>${SC_HINT[k]}</p><div class="box2"><h3>✏️ 주인공</h3><p>종이에 그린 그림이나 사진을 올리거나, 여기에 바로 그려요.</p><div class="ed"></div></div><h3>배경</h3><div class="chips">${chipHTML(BGS,'bg',k,s.bg)}</div><h3>움직임</h3><div class="chips">${chipHTML(ACTS,'act',k,s.act)}</div><h3>자막 한 줄</h3><input class="txt cap" data-s="${k}" maxlength="18" placeholder="${['예: 슈퍼 감자의 하루','예: 앗, 뜨거워!','예: 우주까지 날아갔다!'][k]}" autocomplete="off">`;
- p.querySelector('.cap').value=s.cap;
+ p.innerHTML=`<h2>장면 ${k+1} · ${SC_NAME[k]}</h2><p>${SC_HINT[k]}</p><div class="box2"><h3>✏️ 주인공</h3><p>종이에 그린 그림이나 사진을 올리거나, 여기에 바로 그려요.</p><div class="ed"></div></div><h3>배경</h3><div class="chips">${chipHTML(BGS,'bg',k,s.bg)}</div><h3>움직임</h3><div class="chips">${chipHTML(ACTS,'act',k,s.act)}</div><h3>자막 <small style="font-size:15px">(두 줄까지)</small></h3><div class="lines"><input class="txt cap" data-s="${k}" data-n="0" maxlength="18" placeholder="${['예: 슈퍼 감자의 하루','예: 앗, 뜨거워!','예: 우주까지 날아갔다!'][k]}" autocomplete="off"><input class="txt cap" data-s="${k}" data-n="1" maxlength="18" placeholder="둘째 줄" autocomplete="off"></div>`;
+ p.querySelectorAll('.cap').forEach(x=>x.value=s.cap[+x.dataset.n]);
  makeEditor(p.querySelector('.ed'),'✅ 이 그림을 주인공으로!',c=>{s.img=c;hintSet(`장면 ${k+1} 주인공 완성! 왼쪽 화면을 봐요.`);restart()},()=>{s.img=null;hintSet('그림을 지웠어요.');restart()})}}
 function renderSteps(){$('steps').innerHTML=STEPS.map(([b,n],i)=>`<button data-step="${i}" ${st.step===i?'aria-current="step"':''}><b>${b}</b>${n}</button>`).join('');
- document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',+p.dataset.p===st.step));
+ document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',+p.dataset.p===st.step));sel=null;updBar();
  $('prev').disabled=st.step===0;$('next').style.visibility=st.step===4?'hidden':'visible';$('next').textContent=st.step===3?'완성하러 가기 →':'다음 →';
  hintSet(st.step===0?'오프닝 미리보기예요.':st.step<4?`장면 ${st.step} 미리보기예요.`:'끝 화면 미리보기예요.');restart()}
 function go(n){if(busy)return;st.step=Math.max(0,Math.min(4,n));renderSteps();window.scrollTo({top:document.querySelector('.panel').offsetTop-10,behavior:'smooth'})}
@@ -363,7 +371,7 @@ $('steps').addEventListener('click',e=>{const b=e.target.closest('button');if(b)
 $('prev').onclick=()=>go(st.step-1);$('next').onclick=()=>go(st.step+1);
 document.addEventListener('click',e=>{const b=e.target.closest('.chip[data-g]');if(!b||busy)return;const s=st.scenes[+b.dataset.s];s[b.dataset.g]=+b.dataset.k;
  for(const x of b.parentElement.children)x.setAttribute('aria-pressed',x===b);restart()});
-document.addEventListener('input',e=>{if(e.target.classList.contains('cap')){st.scenes[+e.target.dataset.s].cap=e.target.value}});
+document.addEventListener('input',e=>{if(e.target.classList.contains('cap')){st.scenes[+e.target.dataset.s].cap[+e.target.dataset.n]=e.target.value}});
 function hintSet(t){$('hint').textContent=t}
 
 /* ---------- 미리보기 루프 ---------- */
@@ -371,7 +379,7 @@ let mode='preview',t0=performance.now(),recStart=0,busy=false;
 function restart(){t0=performance.now()}
 function frame(now){let t;
  if(mode==='rec'){t=Math.max(0,(now-recStart)/1000);$('prog').style.width=Math.min(100,t/DUR*100)+'%';if(t>=DUR+.15){finish();t=DUR}}
- else{const e=Math.max(0,(now-t0)/1000);if(st.step===4)t=END+Math.min(e%(DUR-END+.8),DUR-END-.001);else if(st.step===0)t=Math.min(e%(OP+1),OP-.001);else{const k=st.step-1;t=OP+k*L+Math.min(e%(L+.5),L-.001)}}
+ else{const e=Math.max(0,(now-t0)/1000);if(st.step===4)t=END+Math.min(e,DUR-END-.001);else if(st.step===0)t=Math.min(e,OP-.001);else{const k=st.step-1;t=OP+k*L+Math.min(e%(L+.5),L-.001)}}
  draw(Math.min(t,DUR-.001));requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
 if(document.fonts&&document.fonts.load)document.fonts.load('40px Jua').catch(()=>{});
@@ -431,6 +439,25 @@ $('save').onclick=async()=>{if(!blob)return;
 function bgChips(el,card,onPick){$(el).innerHTML=OBG.map((o,i)=>`<button class="chip ob" data-o="${i}" aria-pressed="${card.bg===i}"><span class="i">${o.i}</span>${o.name}</button>`).join('');
  $(el).addEventListener('click',e=>{const b=e.target.closest('.ob');if(!b)return;card.bg=+b.dataset.o;for(const x of $(el).children)x.setAttribute('aria-pressed',x===b);onPick()})}
 bgChips('obg',st.open,()=>restart());bgChips('ebg',st.end,()=>restart());
+/* ---------- 화면에서 글씨·스티커 옮기기/크기 ---------- */
+function updBar(){const c=editCard();$('edbar').hidden=!c;$('szDn').disabled=$('szUp').disabled=!(sel&&sel.c===c);cv.style.touchAction=c?'none':'auto';cv.style.cursor=c?'grab':'default'}
+const cpos=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width*W,(e.clientY-r.top)/r.height*H]};
+const ptrs=new Map();let drag=null,pinch=null;
+const pd=()=>{const[a,b]=[...ptrs.values()];return Math.hypot(a[0]-b[0],a[1]-b[1])||1};
+function grab(c,h){if(!c.pos[h.k])c.pos[h.k]={x:h.x,y:h.y,s:1};return c.pos[h.k]}
+const selPos=()=>{const c=editCard();if(!sel||sel.c!==c)return null;const h=hits.find(h=>h.c===c&&h.k===sel.k);return h?grab(c,h):null};
+cv.addEventListener('pointerdown',e=>{const c=editCard();if(!c||busy)return;e.preventDefault();const[x,y]=cpos(e);ptrs.set(e.pointerId,[x,y]);cv.setPointerCapture(e.pointerId);
+ if(ptrs.size===1){const h=hits.filter(h=>h.c===c&&Math.abs(x-h.x)<h.w/2+10&&Math.abs(y-h.y)<h.h/2+10).sort((a,b)=>a.w*a.h-b.w*b.h)[0];sel=h?{c,k:h.k}:null;if(h){const p=grab(c,h);drag={ox:x-p.x,oy:y-p.y};cv.style.cursor='grabbing'}else drag=null;updBar()}
+ else if(ptrs.size===2){const p=selPos();if(p){pinch={d:pd(),s:p.s};drag=null}}});
+cv.addEventListener('pointermove',e=>{if(!ptrs.has(e.pointerId))return;ptrs.set(e.pointerId,cpos(e));const p=selPos();if(!p)return;
+ if(pinch&&ptrs.size>=2)p.s=Math.max(.3,Math.min(3.5,pinch.s*pd()/pinch.d));
+ else if(drag){const[x,y]=cpos(e);p.x=Math.max(0,Math.min(W,x-drag.ox));p.y=Math.max(0,Math.min(H,y-drag.oy))}});
+const pup=e=>{ptrs.delete(e.pointerId);if(ptrs.size<2)pinch=null;if(!ptrs.size){drag=null;if(editCard())cv.style.cursor='grab'}};
+cv.addEventListener('pointerup',pup);cv.addEventListener('pointercancel',pup);
+cv.addEventListener('wheel',e=>{const p=selPos();if(!p)return;e.preventDefault();p.s=Math.max(.3,Math.min(3.5,p.s*(e.deltaY<0?1.08:.93)))},{passive:false});
+const resize=f=>{const p=selPos();if(p)p.s=Math.max(.3,Math.min(3.5,p.s*f))};
+$('szUp').onclick=()=>resize(1.15);$('szDn').onclick=()=>resize(.87);
+$('szReset').onclick=()=>{const c=editCard();if(!c)return;if(sel&&sel.c===c)delete c.pos[sel.k];else c.pos={}};
 renderScenes();renderSteps();
 }
 </script>
@@ -479,6 +506,7 @@ main{gap:36px;padding-bottom:40px}
 .box{border:0;border-radius:30px;box-shadow:0 30px 80px rgba(0,0,0,.3);background:#fff}
 .box h2{font-weight:700}
 small{color:#86868b;font-weight:500}
+.edbar{width:100%;max-width:380px;display:grid;gap:8px;text-align:center}.edbar[hidden]{display:none}.edbar p{margin:0;font-size:14px;color:#6e6e73}.edbar .btn{min-height:42px;font-size:15px}
 .ed>.row:first-child>*{flex:1 1 0;padding:0 8px;font-size:16px}
 </style>
 </body>
