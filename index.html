@@ -85,8 +85,6 @@ button:focus-visible,input:focus-visible,label.btn:focus-within{outline:4px soli
     <h2>🎬 오프닝 만들기</h2>
     <p>영상 맨 처음에 나오는 화면이에요. 배경과 제목 글씨, 스티커를 꾸며요.</p>
     <div class="box2"><h3>🎨 오프닝 배경</h3><div class="chips" id="obg"></div></div>
-    <h3>주인공 이름</h3>
-    <input class="txt" id="name" maxlength="10" placeholder="예: 슈퍼 감자" autocomplete="off">
     <div class="box2"><h3>🔤 오프닝 글씨 <small style="font-size:15px">(한 줄에 하나씩)</small></h3><div id="cardOpen" style="display:grid;gap:10px"></div></div>
   </div>
 
@@ -95,6 +93,7 @@ button:focus-visible,input:focus-visible,label.btn:focus-within{outline:4px soli
   <div class="pane" data-p="4">
     <h2>🎉 완성하기</h2>
     <p>오프닝과 세 장면, 끝 인사가 이어진 12초 영상을 만들어요. 왼쪽 화면에서 전체 이야기를 미리 볼 수 있어요.</p>
+    <div class="box2"><h3>🎨 끝 배경</h3><div class="chips" id="ebg"></div></div>
     <div class="box2"><h3>🔔 마지막 끝 글씨 <small style="font-size:15px">(구독, 좋아요, 알림설정 등)</small></h3><div id="cardEnd" style="display:grid;gap:10px"></div></div>
     <style>.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.sum div{background:var(--card);border:3px solid var(--line);border-radius:14px;padding:8px;text-align:center;font-size:14px}.sum b{display:block;font:18px Jua,sans-serif}.sum span{font-size:28px}</style>
     <div class="sum" id="sum"></div>
@@ -132,10 +131,10 @@ const BGS=[{id:'park',name:'공원',i:'🌳'},{id:'school',name:'교실',i:'🏫
 const ACTS=[{id:'appear',name:'짜잔 등장',i:'✨'},{id:'bounce',name:'통통 점프',i:'🦘'},{id:'fly',name:'슝 날기',i:'💨'},{id:'giant',name:'쑥쑥 거대화',i:'⬆️'},{id:'clone',name:'분신술',i:'👯'},{id:'dance',name:'신나는 춤',i:'🕺'},{id:'spin',name:'빙글빙글',i:'🌀'},{id:'scared',name:'덜덜 깜짝',i:'😱'},{id:'rain',name:'우르르 비',i:'🌧️'},{id:'magic',name:'펑 사라지기',i:'💥'},{id:'rocket',name:'로켓 발사',i:'🚀'},{id:'zap',name:'번개 파워',i:'⚡'}];
 const SC_NAME=['시작','사건','끝'],SC_HINT=['주인공이 처음 나오는 장면이에요. 어디서 어떻게 등장할까요?','무슨 일이 생길까요? 이야기가 가장 재미있어지는 장면이에요.','이야기를 어떻게 끝낼까요? 깜짝 놀랄 마무리를 골라 봐요.'];
 const st={step:0,char:null,scenes:[{bg:0,act:0,cap:'',img:null},{bg:4,act:3,cap:'',img:null},{bg:3,act:9,cap:'',img:null}],
- open:{bg:0,lines:['','','이야기 스타트!'],ph:['예: 슈퍼 감자의','예: 대모험!','예: 이야기 스타트!'],color:2,st:[3,4]},
- end:{lines:['구독!','좋아요!','알림설정!'],ph:['예: 구독!','예: 좋아요!','예: 알림설정!'],color:0,st:[0,1,2]}};
+ open:{bg:0,lines:['','',''],ph:['예: 슈퍼 감자의','예: 대모험!','이야기 스타트!'],color:2,st:[3,4]},
+ end:{bg:3,lines:['구독!','좋아요!','알림설정!'],ph:['예: 구독!','예: 좋아요!','예: 알림설정!'],color:0,st:[0,1,2]}};
 const STK=[{i:'👍',n:'좋아요'},{i:'🔔',n:'알림'},{i:'❤️',n:'하트'},{i:'⭐',n:'별'},{i:'🎉',n:'빵빠레'},{i:'🔥',n:'불꽃'},{i:'😎',n:'멋짐'},{i:'🌈',n:'무지개'},{i:'👑',n:'왕관'},{i:'🍀',n:'행운'},{i:'💯',n:'백점'},{i:'🎁',n:'선물'}];
-const TCOL=[{n:'알록달록',v:'rainbow'},{n:'흰색',v:'#ffffff'},{n:'빨강',v:'#ff5a5f'},{n:'노랑',v:'#ffd23f'},{n:'초록',v:'#7cff7a'},{n:'하늘',v:'#5ad1ff'},{n:'분홍',v:'#ff9ff3'},{n:'주황',v:'#ff9f1c'},{n:'보라',v:'#b18cff'}];
+const TCOL=[{n:'알록달록',v:'rainbow'},{n:'흰색',v:'#ffffff'},{n:'빨강',v:'#ff5a5f'},{n:'노랑',v:'#ffd23f'},{n:'초록',v:'#7cff7a'},{n:'하늘',v:'#5ad1ff'},{n:'분홍',v:'#ff9ff3'},{n:'주황',v:'#ff9f1c'},{n:'보라',v:'#b18cff'},{n:'금색',v:'#ffb703'},{n:'민트',v:'#3ee0c0'},{n:'갈색',v:'#c08552'}];
 const RB=['#ff5a5f','#ffd23f','#5ad1ff','#7cff7a','#ff9ff3'];
 const SLOTS=[[70,110],[470,110],[60,470],[480,470],[70,860],[470,860],[60,680],[480,680],[270,905],[170,60],[370,60],[170,905]];
 
@@ -185,7 +184,7 @@ function cutout(img,tol,on){const M=640,k=Math.min(1,M/Math.max(img.width,img.he
  if(fg<w*h*.01)return c;x.putImageData(id,0,0);return cropAlpha(c)||c}
 
 /* 주인공/장면 그림 만들기 (사진 또는 직접 그리기) */
-const COLS=['#1d1a33','#ff5a5f','#ff9f1c','#ffd23f','#2ec27e','#2f9bff','#8e5cf6','#ff7ac6','#8a5a33'];
+const COLS=['#1d1a33','#ffffff','#9ca3af','#ff5a5f','#ff9f1c','#ffd23f','#2ec27e','#2f9bff','#8e5cf6','#ff7ac6','#ffc9a3','#8a5a33'];
 function makeEditor(root,useText,onSet,onReset){
  root.innerHTML=`<div class="row"><button class="btn tP" aria-pressed="true">📷 사진으로</button><button class="btn plain tD" aria-pressed="false">🖍️ 직접 그리기</button></div>
  <div class="pBox" style="display:grid;gap:12px"><div class="row"><label class="btn red">📷 사진 찍기<input type="file" accept="image/*" capture="environment" class="fC"></label><label class="btn blue">🖼️ 사진 고르기<input type="file" accept="image/*" class="fP"></label></div>
@@ -312,7 +311,7 @@ function shake(id,a){switch(id){
 
 function caption(txt){if(!txt)return;let z=44;ctx.font=z+'px '+JF;while(ctx.measureText(txt).width>W-100&&z>24){z-=2;ctx.font=z+'px '+JF}
  const w=ctx.measureText(txt).width+48,x=(W-w)/2;ctx.fillStyle='rgba(255,255,255,.93)';ctx.beginPath();ctx.roundRect?ctx.roundRect(x,856,w,72,20):ctx.rect(x,856,w,72);ctx.fill();ctx.fillStyle='#1d1a33';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(txt,W/2,893)}
-const nm=()=>$('name').value.trim()||'내 캐릭터';
+const nm=()=>'내 캐릭터';
 function drawScene(k,a){const s=st.scenes[k],id=ACTS[s.act].id,sh=shake(id,a);ctx.save();CUR=null;for(let j=k;j>=0&&!CUR;j--)CUR=st.scenes[j].img;CUR=CUR||st.char;
  if(sh){ctx.translate(W/2,H/2);ctx.scale(1.04,1.04);ctx.translate(-W/2+(Math.random()-.5)*sh,-H/2+(Math.random()-.5)*sh)}
  BG[BGS[s.bg].id](OP+k*L+a);ACT[id](a);ctx.restore();CUR=null}
@@ -333,11 +332,12 @@ function openBG(n,t){
  else{grad('#ff7a9a','#ffd1dc');for(let i=0;i<14;i++){const y=((i*137-t*90)%1100+1100)%1100-60,x=(i*97)%W;ctx.globalAlpha=.55;emo('💗',x+Math.sin(t*2+i)*20,y,40+(i%3)*18)}ctx.globalAlpha=1}}
 function drawOpening(t){openBG(st.open.bg,t);
  stickers(st.open,t,t,.35);
- let ls=st.open.lines.map(x=>x.trim());if(!ls[0]&&!ls[1])ls[0]=nm()+'의 이야기';ls=ls.filter(Boolean);
+ let ls=st.open.lines.map(x=>x.trim());if(!ls[0]&&!ls[1]&&!ls[2])ls[0]='나의 이야기';ls=ls.filter(Boolean);
  const y0=480-(ls.length-1)*68;ls.forEach((l,i)=>fitWord(l,CX,y0+i*136,112,lineCol(st.open,i),t-.15-i*.2))}
-function drawEnding(t){const e=t-END;ctx.fillStyle=`rgba(0,0,0,${Math.min(.72,e*1.5)})`;ctx.fillRect(0,0,W,H);
- stickers(st.end,e,t,.7);word(nm()+' 채널',CX,170,56,'#fff',e);
- cardLines(st.end,['구독!','좋아요!','알림설정!']).forEach((l,i)=>fitWord(l,CX,310+i*140,124,lineCol(st.end,i),e-.15-i*.25))}
+function drawEnding(t){const e=t-END;openBG(st.end.bg,t);
+ stickers(st.end,e,t,.6);
+ const ls=cardLines(st.end,['구독!','좋아요!','알림설정!']),y0=480-(ls.length-1)*70;ls.forEach((l,i)=>fitWord(l,CX,y0+i*140,124,lineCol(st.end,i),e-.15-i*.25));
+ if(e<.25){ctx.fillStyle=`rgba(255,255,255,${1-e/.25})`;ctx.fillRect(0,0,W,H)}}
 function draw(t){ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);
  if(t<OP){drawOpening(t)}
  else{const k=Math.min(2,Math.floor((t-OP)/L)),a=t-OP-k*L;drawScene(k,Math.min(a,L+.6));
@@ -428,8 +428,9 @@ $('save').onclick=async()=>{if(!blob)return;
  const a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=fname;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);
  $('note').textContent='저장했어요! 💾 다운로드 폴더를 확인해 보세요.'};
 
-$('obg').innerHTML=OBG.map((o,i)=>`<button class="chip ob" data-o="${i}" aria-pressed="${st.open.bg===i}"><span class="i">${o.i}</span>${o.name}</button>`).join('');
-$('obg').addEventListener('click',e=>{const b=e.target.closest('.ob');if(!b)return;st.open.bg=+b.dataset.o;for(const x of $('obg').children)x.setAttribute('aria-pressed',x===b);restart()});
+function bgChips(el,card,onPick){$(el).innerHTML=OBG.map((o,i)=>`<button class="chip ob" data-o="${i}" aria-pressed="${card.bg===i}"><span class="i">${o.i}</span>${o.name}</button>`).join('');
+ $(el).addEventListener('click',e=>{const b=e.target.closest('.ob');if(!b)return;card.bg=+b.dataset.o;for(const x of $(el).children)x.setAttribute('aria-pressed',x===b);onPick()})}
+bgChips('obg',st.open,()=>restart());bgChips('ebg',st.end,()=>{t0=performance.now()-(st.step===4?END*1000:0)});
 renderScenes();renderSteps();
 }
 </script>
