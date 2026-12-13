@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>내 캐릭터 3장면 영상 만들기</title>
-<meta name="description" content="초등학생용 10초 이야기 영상 만들기. 직접 그린 그림이나 사진으로 주인공을 만들고, 시작·사건·끝 세 장면으로 쇼츠 영상을 만들어요.">
+<meta name="description" content="초등학생용 12초 이야기 영상 만들기. 직접 그린 그림이나 사진으로 주인공을 만들고, 시작·사건·끝 세 장면으로 쇼츠 영상을 만들어요.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
 <style>
@@ -23,7 +23,7 @@ header div{max-width:1240px;margin:0 auto}
 header h1{margin:0;font-size:clamp(28px,5.5vw,44px);line-height:1.05}
 header p{margin:6px 0 0}
 </style>
-<header><div><h1>🎬 내 캐릭터 3장면 영상 만들기</h1><p>내가 그린 주인공으로 시작 → 사건 → 끝, 10초 이야기를 만들어요!</p></div></header>
+<header><div><h1>🎬 내 캐릭터 3장면 영상 만들기</h1><p>내가 그린 주인공으로 오프닝 → 시작 → 사건 → 끝, 12초 이야기를 만들어요!</p></div></header>
 
 <style>
 main{max-width:1240px;margin:0 auto;padding:18px 16px 0;display:grid;gap:22px}
@@ -70,44 +70,35 @@ button:focus-visible,input:focus-visible,label.btn:focus-within{outline:4px soli
 <section class="panel">
   <nav class="steps" id="steps" aria-label="만드는 순서"></nav>
 
+  <style>
+  .pad{width:100%;max-width:380px;aspect-ratio:1;background:#fff;border:3px solid var(--line);border-radius:16px;touch-action:none;display:block;margin:0 auto}
+  .cols{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+  .cols button{width:44px;height:44px;border-radius:50%;border:3px solid var(--line);cursor:pointer}
+  .cols button[aria-pressed=true]{outline:4px solid var(--sky);outline-offset:2px}
+  .ed{display:grid;gap:12px}
+  .txt{font-family:Jua,system-ui,sans-serif}
+  .lines{display:grid;gap:8px}.lines .txt{font-size:22px}
+  .box2{border:3px solid var(--line);border-radius:18px;padding:12px;display:grid;gap:10px;background:color-mix(in srgb,var(--card) 70%,transparent)}
+  .box2 h3{margin:0}
+  </style>
   <div class="pane" data-p="0">
-    <h2>✏️ 주인공 만들기</h2>
-    <p>종이에 그린 그림이나 인형 사진을 올리거나, 여기에 바로 그려요.</p>
-    <div class="row"><button class="btn" id="tabPhoto" aria-pressed="true">📷 사진으로</button><button class="btn plain" id="tabDraw" aria-pressed="false">🖍️ 직접 그리기</button></div>
-    <div id="photoBox" style="display:grid;gap:12px">
-      <div class="row">
-        <label class="btn red">📷 사진 찍기<input type="file" accept="image/*" capture="environment" id="fCam"></label>
-        <label class="btn blue">🖼️ 사진 고르기<input type="file" accept="image/*" id="fPick"></label>
-      </div>
-      <div class="tip">💡 <b>흰 종이에 사인펜으로 진하고 크게</b> 그리면 배경이 깔끔하게 지워져요.</div>
-      <label style="display:flex;align-items:center;gap:10px;font-size:17px"><input type="checkbox" id="cutOn" checked style="width:24px;height:24px"> 배경 지우기</label>
-      <label style="display:grid;gap:4px;font-size:15px">지우는 세기 <input type="range" id="tol" min="15" max="120" value="55" style="width:100%;height:32px"></label>
-    </div>
-    <div id="drawBox" style="display:none;gap:10px">
-      <style>
-      #pad{width:100%;max-width:380px;aspect-ratio:1;background:#fff;border:3px solid var(--line);border-radius:16px;touch-action:none;display:block;margin:0 auto}
-      .cols{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-      .cols button{width:44px;height:44px;border-radius:50%;border:3px solid var(--line);cursor:pointer}
-      .cols button[aria-pressed=true]{outline:4px solid var(--sky);outline-offset:2px}
-      </style>
-      <canvas id="pad" width="600" height="600" aria-label="그림 그리는 곳"></canvas>
-      <div class="cols" id="cols"></div>
-      <div class="row"><button class="btn plain" id="thin">가는 선</button><button class="btn plain" id="thick">굵은 선</button><button class="btn plain" id="undo">↩ 되돌리기</button><button class="btn plain" id="clr">🗑 다 지우기</button></div>
-      <button class="btn red" id="useDraw">✅ 이 그림을 주인공으로!</button>
-    </div>
+    <h2>🎬 오프닝 만들기</h2>
+    <p>영상 맨 처음에 나오는 화면이에요. 주인공과 제목 글씨, 스티커를 꾸며요.</p>
+    <div class="box2"><h3>✏️ 주인공</h3><p>종이에 그린 그림이나 인형 사진을 올리거나, 여기에 바로 그려요.</p><div class="ed" id="edMain"></div></div>
     <h3>주인공 이름</h3>
     <input class="txt" id="name" maxlength="10" placeholder="예: 슈퍼 감자" autocomplete="off">
+    <div class="box2"><h3>🔤 오프닝 글씨 <small style="font-size:15px">(한 줄에 하나씩)</small></h3><div id="cardOpen" style="display:grid;gap:10px"></div></div>
   </div>
 
   <div class="pane" data-p="1"></div><div class="pane" data-p="2"></div><div class="pane" data-p="3"></div>
 
   <div class="pane" data-p="4">
     <h2>🎉 완성하기</h2>
-    <p>세 장면이 이어진 10초 영상을 만들어요. 왼쪽 화면에서 전체 이야기를 미리 볼 수 있어요.</p>
+    <p>오프닝과 세 장면, 끝 인사가 이어진 12초 영상을 만들어요. 왼쪽 화면에서 전체 이야기를 미리 볼 수 있어요.</p>
+    <div class="box2"><h3>🔔 마지막 끝 글씨 <small style="font-size:15px">(구독, 좋아요, 알림설정 등)</small></h3><div id="cardEnd" style="display:grid;gap:10px"></div></div>
     <style>.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.sum div{background:var(--card);border:3px solid var(--line);border-radius:14px;padding:8px;text-align:center;font-size:14px}.sum b{display:block;font:18px Jua,sans-serif}.sum span{font-size:28px}</style>
     <div class="sum" id="sum"></div>
-    <button class="btn red" id="make" style="min-height:70px;font-size:26px">🎬 10초 영상 만들기</button>
-    <button class="btn blue" id="rand">🎲 이야기 아무거나 섞기</button>
+    <button class="btn red" id="make" style="min-height:70px;font-size:26px">🎬 12초 영상 만들기</button>
   </div>
 
   <style>.nav{position:sticky;bottom:0;background:var(--bg);padding:10px 0 14px;display:flex;gap:10px;border-top:3px dashed var(--line)}.nav .btn{flex:1}</style>
@@ -133,14 +124,20 @@ button:focus-visible,input:focus-visible,label.btn:focus-within{outline:4px soli
 
 <script>
 {
-const W=540,H=960,L=2.8,END=8.4,DUR=10,CX=270,SY=772,S=250;
+const W=540,H=960,OP=1.6,L=2.8,END=OP+3*L,DUR=12,CX=270,SY=772,S=250;
 const EF='"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif',JF='Jua, sans-serif';
 const $=id=>document.getElementById(id);
 const cv=$('cv'),ctx=cv.getContext('2d');
 const BGS=[{id:'park',name:'공원',i:'🌳'},{id:'school',name:'교실',i:'🏫'},{id:'sea',name:'바닷속',i:'🌊'},{id:'space',name:'우주',i:'🌌'},{id:'volcano',name:'화산',i:'🌋'},{id:'snow',name:'눈 오는 밤',i:'❄️'},{id:'city',name:'노을 도시',i:'🌆'}];
 const ACTS=[{id:'appear',name:'짜잔 등장',i:'✨'},{id:'bounce',name:'통통 점프',i:'🦘'},{id:'fly',name:'슝 날기',i:'💨'},{id:'giant',name:'쑥쑥 거대화',i:'⬆️'},{id:'clone',name:'분신술',i:'👯'},{id:'dance',name:'신나는 춤',i:'🕺'},{id:'spin',name:'빙글빙글',i:'🌀'},{id:'scared',name:'덜덜 깜짝',i:'😱'},{id:'rain',name:'우르르 비',i:'🌧️'},{id:'magic',name:'펑 사라지기',i:'💥'}];
 const SC_NAME=['시작','사건','끝'],SC_HINT=['주인공이 처음 나오는 장면이에요. 어디서 어떻게 등장할까요?','무슨 일이 생길까요? 이야기가 가장 재미있어지는 장면이에요.','이야기를 어떻게 끝낼까요? 깜짝 놀랄 마무리를 골라 봐요.'];
-const st={step:0,char:null,scenes:[{bg:0,act:0,cap:''},{bg:4,act:3,cap:''},{bg:3,act:9,cap:''}]};
+const st={step:0,char:null,scenes:[{bg:0,act:0,cap:'',img:null},{bg:4,act:3,cap:'',img:null},{bg:3,act:9,cap:'',img:null}],
+ open:{lines:['','',''],ph:['예: 슈퍼 감자의','대모험!','(안 써도 돼요)'],color:2,st:[3,4]},
+ end:{lines:['구독!','좋아요!','알림설정!'],ph:['예: 구독!','예: 좋아요!','예: 알림설정!'],color:0,st:[0,1,2]}};
+const STK=[{i:'👍',n:'좋아요'},{i:'🔔',n:'알림'},{i:'❤️',n:'하트'},{i:'⭐',n:'별'},{i:'🎉',n:'빵빠레'},{i:'🔥',n:'불꽃'},{i:'😎',n:'멋짐'},{i:'🌈',n:'무지개'},{i:'👑',n:'왕관'},{i:'🍀',n:'행운'},{i:'💯',n:'백점'},{i:'🎁',n:'선물'}];
+const TCOL=[{n:'알록달록',v:'rainbow'},{n:'흰색',v:'#ffffff'},{n:'빨강',v:'#ff5a5f'},{n:'노랑',v:'#ffd23f'},{n:'초록',v:'#7cff7a'},{n:'하늘',v:'#5ad1ff'},{n:'분홍',v:'#ff9ff3'},{n:'주황',v:'#ff9f1c'},{n:'보라',v:'#b18cff'}];
+const RB=['#ff5a5f','#ffd23f','#5ad1ff','#7cff7a','#ff9ff3'];
+const SLOTS=[[70,110],[470,110],[60,470],[480,470],[70,860],[470,860],[60,680],[480,680],[270,905],[170,60],[370,60],[170,905]];
 
 /* ---------- 그리기 도우미 ---------- */
 let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
@@ -163,8 +160,9 @@ function puff(x,y,a){for(let i=0;i<10;i++){const g=i/10*Math.PI*2,r=40+a*220;cir
 function shadow(x,k=1){ell(x,SY,90*k,18*Math.min(k,2),'rgba(0,0,0,.22)')}
 
 /* ---------- 주인공 ---------- */
-function dims(s){const c=st.char,k=s/Math.max(c.width,c.height);return[c.width*k,c.height*k]}
-function ch(x,y,s,rot=0,sx=1,sy=1){if(s<=1)return;const c=st.char,[w,h]=dims(s);ctx.save();ctx.translate(x,y);ctx.rotate(rot);ctx.scale(sx,sy);ctx.drawImage(c,-w/2,-h/2,w,h);ctx.restore()}
+let CUR=null;
+function dims(s){const c=CUR||st.char,k=s/Math.max(c.width,c.height);return[c.width*k,c.height*k]}
+function ch(x,y,s,rot=0,sx=1,sy=1){if(s<=1)return;const c=CUR||st.char,[w,h]=dims(s);ctx.save();ctx.translate(x,y);ctx.rotate(rot);ctx.scale(sx,sy);ctx.drawImage(c,-w/2,-h/2,w,h);ctx.restore()}
 const gy=s=>SY-dims(s)[1]/2;
 function cropAlpha(c){const x=c.getContext('2d'),d=x.getImageData(0,0,c.width,c.height).data;let a=c.width,b=c.height,e=-1,f=-1;for(let y=0;y<c.height;y++)for(let i=0;i<c.width;i++)if(d[(y*c.width+i)*4+3]>12){if(i<a)a=i;if(i>e)e=i;if(y<b)b=y;if(y>f)f=y}
  if(e<0)return null;const m=6;a=Math.max(0,a-m);b=Math.max(0,b-m);e=Math.min(c.width-1,e+m);f=Math.min(c.height-1,f+m);const o=document.createElement('canvas');o.width=e-a+1;o.height=f-b+1;o.getContext('2d').drawImage(c,a,b,o.width,o.height,0,0,o.width,o.height);return o}
@@ -172,7 +170,6 @@ function sampleChar(){const c=document.createElement('canvas');c.width=c.height=
 st.char=sampleChar();
 
 /* 사진 배경 지우기 */
-let srcImg=null;
 function cutout(img,tol,on){const M=640,k=Math.min(1,M/Math.max(img.width,img.height)),w=Math.max(1,Math.round(img.width*k)),h=Math.max(1,Math.round(img.height*k));
  const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(img,0,0,w,h);if(!on)return c;
  const id=x.getImageData(0,0,w,h),d=id.data,rs=[],gs=[],bs=[];
@@ -186,26 +183,48 @@ function cutout(img,tol,on){const M=640,k=Math.min(1,M/Math.max(img.width,img.he
  while(q.length){const n=q.pop(),i=n%w,y=(n-i)/w;if(i>0)push(n-1);if(i<w-1)push(n+1);if(y>0)push(n-w);if(y<h-1)push(n+w)}
  let fg=0;for(let n=0;n<w*h;n++){if(bg[n])d[n*4+3]=0;else{fg++;const i=n%w,y=(n-i)/w;if((i>0&&bg[n-1])||(i<w-1&&bg[n+1])||(y>0&&bg[n-w])||(y<h-1&&bg[n+w]))d[n*4+3]=dist(n*4)<T*2.2?110:220}}
  if(fg<w*h*.01)return c;x.putImageData(id,0,0);return cropAlpha(c)||c}
-function applyCut(){if(!srcImg)return;st.char=cutout(srcImg,+$('tol').value,$('cutOn').checked);hintSet('주인공이 바뀌었어요! 왼쪽 화면을 봐요.');restart()}
-async function loadFile(f){if(!f)return;try{let img;if(window.createImageBitmap){img=await createImageBitmap(f)}else{img=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=URL.createObjectURL(f)})}srcImg=img;applyCut()}catch(e){hintSet('사진을 열 수 없어요. 다른 사진으로 해 볼까요?')}}
-$('fCam').addEventListener('change',e=>loadFile(e.target.files[0]));$('fPick').addEventListener('change',e=>loadFile(e.target.files[0]));
-$('tol').addEventListener('change',applyCut);$('cutOn').addEventListener('change',applyCut);
 
-/* 직접 그리기 */
-const pad=$('pad'),px=pad.getContext('2d'),COLS=['#1d1a33','#ff5a5f','#ff9f1c','#ffd23f','#2ec27e','#2f9bff','#8e5cf6','#ff7ac6','#8a5a33'];
-let pcol=COLS[0],pw=14,strokes=[],cur=null;
-$('cols').innerHTML=COLS.map((c,i)=>`<button style="background:${c}" data-c="${i}" aria-label="색 ${i+1}" aria-pressed="${i===0}"></button>`).join('');
-$('cols').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pcol=COLS[+b.dataset.c];for(const x of $('cols').children)x.setAttribute('aria-pressed',x===b)});
-$('thin').onclick=()=>pw=8;$('thick').onclick=()=>pw=22;
-function redraw(){px.clearRect(0,0,600,600);px.lineCap=px.lineJoin='round';for(const s of strokes){px.strokeStyle=s.c;px.lineWidth=s.w;px.beginPath();s.p.forEach(([x,y],i)=>i?px.lineTo(x,y):px.moveTo(x,y));if(s.p.length===1)px.lineTo(s.p[0][0]+.1,s.p[0][1]);px.stroke()}}
-const pos=e=>{const r=pad.getBoundingClientRect();return[(e.clientX-r.left)/r.width*600,(e.clientY-r.top)/r.height*600]};
-pad.addEventListener('pointerdown',e=>{pad.setPointerCapture(e.pointerId);cur={c:pcol,w:pw,p:[pos(e)]};strokes.push(cur);redraw()});
-pad.addEventListener('pointermove',e=>{if(!cur)return;cur.p.push(pos(e));redraw()});
-const endS=()=>{cur=null};pad.addEventListener('pointerup',endS);pad.addEventListener('pointercancel',endS);
-$('undo').onclick=()=>{strokes.pop();redraw()};$('clr').onclick=()=>{strokes=[];redraw()};
-$('useDraw').onclick=()=>{const c=cropAlpha(pad);if(!c){hintSet('먼저 그림을 그려 주세요!');return}st.char=c;srcImg=null;hintSet('멋진 주인공 완성! 왼쪽 화면을 봐요.');restart()};
-function tab(p){$('photoBox').style.display=p?'grid':'none';$('drawBox').style.display=p?'none':'grid';$('tabPhoto').className='btn'+(p?'':' plain');$('tabDraw').className='btn'+(p?' plain':'');$('tabPhoto').setAttribute('aria-pressed',p);$('tabDraw').setAttribute('aria-pressed',!p)}
-$('tabPhoto').onclick=()=>tab(true);$('tabDraw').onclick=()=>tab(false);
+/* 주인공/장면 그림 만들기 (사진 또는 직접 그리기) */
+const COLS=['#1d1a33','#ff5a5f','#ff9f1c','#ffd23f','#2ec27e','#2f9bff','#8e5cf6','#ff7ac6','#8a5a33'];
+function makeEditor(root,useText,onSet,onReset){
+ root.innerHTML=`<div class="row"><button class="btn tP" aria-pressed="true">📷 사진으로</button><button class="btn plain tD" aria-pressed="false">🖍️ 직접 그리기</button></div>
+ <div class="pBox" style="display:grid;gap:12px"><div class="row"><label class="btn red">📷 사진 찍기<input type="file" accept="image/*" capture="environment" class="fC"></label><label class="btn blue">🖼️ 사진 고르기<input type="file" accept="image/*" class="fP"></label></div>
+ <div class="tip">💡 <b>흰 종이에 사인펜으로 진하고 크게</b> 그리면 배경이 깔끔하게 지워져요.</div>
+ <label style="display:flex;align-items:center;gap:10px;font-size:17px"><input type="checkbox" class="cutOn" checked style="width:24px;height:24px"> 배경 지우기</label>
+ <label style="display:grid;gap:4px;font-size:15px">지우는 세기 <input type="range" class="tol" min="15" max="120" value="55" style="width:100%;height:32px"></label></div>
+ <div class="dBox" style="display:none;gap:10px"><canvas class="pad" width="600" height="600" aria-label="그림 그리는 곳"></canvas><div class="cols">${COLS.map((c,i)=>`<button style="background:${c}" data-c="${i}" aria-label="색 ${i+1}" aria-pressed="${i===0}"></button>`).join('')}</div>
+ <div class="row"><button class="btn plain thin">가는 선</button><button class="btn plain thick">굵은 선</button><button class="btn plain undo">↩ 되돌리기</button><button class="btn plain clr">🗑 다 지우기</button></div>
+ <button class="btn red use">${useText}</button></div>${onReset?'<button class="btn plain reset">↩ 원래 주인공으로 되돌리기</button>':''}`;
+ const q=c=>root.querySelector(c),pad=q('.pad'),px=pad.getContext('2d');
+ let src=null,pcol=COLS[0],pw=14,strokes=[],cur=null;
+ const apply=()=>{if(!src)return;onSet(cutout(src,+q('.tol').value,q('.cutOn').checked))};
+ async function load(f){if(!f)return;try{let img;if(window.createImageBitmap){img=await createImageBitmap(f)}else{img=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=URL.createObjectURL(f)})}src=img;apply()}catch(e){hintSet('사진을 열 수 없어요. 다른 사진으로 해 볼까요?')}}
+ q('.fC').addEventListener('change',e=>load(e.target.files[0]));q('.fP').addEventListener('change',e=>load(e.target.files[0]));
+ q('.tol').addEventListener('change',apply);q('.cutOn').addEventListener('change',apply);
+ const cols=q('.cols');cols.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pcol=COLS[+b.dataset.c];for(const x of cols.children)x.setAttribute('aria-pressed',x===b)});
+ q('.thin').onclick=()=>pw=8;q('.thick').onclick=()=>pw=22;
+ function redraw(){px.clearRect(0,0,600,600);px.lineCap=px.lineJoin='round';for(const s of strokes){px.strokeStyle=s.c;px.lineWidth=s.w;px.beginPath();s.p.forEach(([x,y],i)=>i?px.lineTo(x,y):px.moveTo(x,y));if(s.p.length===1)px.lineTo(s.p[0][0]+.1,s.p[0][1]);px.stroke()}}
+ const pos=e=>{const r=pad.getBoundingClientRect();return[(e.clientX-r.left)/r.width*600,(e.clientY-r.top)/r.height*600]};
+ pad.addEventListener('pointerdown',e=>{pad.setPointerCapture(e.pointerId);cur={c:pcol,w:pw,p:[pos(e)]};strokes.push(cur);redraw()});
+ pad.addEventListener('pointermove',e=>{if(!cur)return;cur.p.push(pos(e));redraw()});
+ const endS=()=>{cur=null};pad.addEventListener('pointerup',endS);pad.addEventListener('pointercancel',endS);
+ q('.undo').onclick=()=>{strokes.pop();redraw()};q('.clr').onclick=()=>{strokes=[];redraw()};
+ q('.use').onclick=()=>{const c=cropAlpha(pad);if(!c){hintSet('먼저 그림을 그려 주세요!');return}src=null;onSet(c)};
+ if(onReset)q('.reset').onclick=()=>{src=null;onReset()};
+ const tab=p=>{q('.pBox').style.display=p?'grid':'none';q('.dBox').style.display=p?'none':'grid';q('.tP').className='btn tP'+(p?'':' plain');q('.tD').className='btn tD'+(p?' plain':'');q('.tP').setAttribute('aria-pressed',p);q('.tD').setAttribute('aria-pressed',!p)};
+ q('.tP').onclick=()=>tab(true);q('.tD').onclick=()=>tab(false)}
+makeEditor($('edMain'),'✅ 이 그림을 주인공으로!',c=>{st.char=c;hintSet('멋진 주인공 완성! 왼쪽 화면을 봐요.');restart()});
+
+/* 글씨 + 색 + 스티커 꾸미기 */
+function cardEditor(root,card,onCh){
+ root.innerHTML=`<div class="lines">${[0,1,2].map(i=>`<input class="txt" data-l="${i}" maxlength="12" placeholder="${card.ph[i]}" autocomplete="off">`).join('')}</div>
+ <h3>글씨 색</h3><div class="cols tc">${TCOL.map((c,i)=>`<button data-c="${i}" aria-label="${c.n}" title="${c.n}" aria-pressed="${card.color===i}" style="background:${c.v==='rainbow'?'conic-gradient(#ff5a5f,#ffd23f,#7cff7a,#5ad1ff,#ff9ff3,#ff5a5f)':c.v}"></button>`).join('')}</div>
+ <h3>스티커 <small style="font-size:15px">(여러 개 골라도 돼요)</small></h3><div class="chips">${STK.map((o,i)=>`<button class="chip sk" data-i="${i}" aria-pressed="${card.st.includes(i)}"><span class="i">${o.i}</span>${o.n}</button>`).join('')}</div>`;
+ root.querySelectorAll('[data-l]').forEach(inp=>{inp.value=card.lines[+inp.dataset.l];inp.addEventListener('input',()=>{card.lines[+inp.dataset.l]=inp.value;onCh()})});
+ const tc=root.querySelector('.tc');tc.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;card.color=+b.dataset.c;for(const x of tc.children)x.setAttribute('aria-pressed',x===b);onCh()});
+ root.querySelectorAll('.sk').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.i,k=card.st.indexOf(i);if(k<0)card.st.push(i);else card.st.splice(k,1);b.setAttribute('aria-pressed',k<0);onCh()}))}
+cardEditor($('cardOpen'),st.open,()=>restart());
+cardEditor($('cardEnd'),st.end,()=>{t0=performance.now()-(st.step===4?END*1000:0)});
 
 /* ---------- 배경 ---------- */
 const BG={
@@ -259,34 +278,46 @@ function shake(id,a){if(id==='giant')return a>1.5?clamp((a-1.5)/1)*12:0;if(id===
 function caption(txt){if(!txt)return;let z=44;ctx.font=z+'px '+JF;while(ctx.measureText(txt).width>W-100&&z>24){z-=2;ctx.font=z+'px '+JF}
  const w=ctx.measureText(txt).width+48,x=(W-w)/2;ctx.fillStyle='rgba(255,255,255,.93)';ctx.beginPath();ctx.roundRect?ctx.roundRect(x,856,w,72,20):ctx.rect(x,856,w,72);ctx.fill();ctx.fillStyle='#1d1a33';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(txt,W/2,893)}
 const nm=()=>$('name').value.trim()||'내 캐릭터';
-function drawScene(k,a){const s=st.scenes[k],id=ACTS[s.act].id,sh=shake(id,a);ctx.save();
+function drawScene(k,a){const s=st.scenes[k],id=ACTS[s.act].id,sh=shake(id,a);ctx.save();CUR=s.img||st.char;
  if(sh){ctx.translate(W/2,H/2);ctx.scale(1.04,1.04);ctx.translate(-W/2+(Math.random()-.5)*sh,-H/2+(Math.random()-.5)*sh)}
- BG[BGS[s.bg].id](k*L+a);ACT[id](a);ctx.restore()}
-function draw(t){ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);const k=Math.min(2,Math.floor(t/L)),a=t-k*L;drawScene(k,Math.min(a,L+.6));
- if(t<END)caption(st.scenes[k].cap.trim());
- if(t>=END){const e=t-END;ctx.fillStyle=`rgba(0,0,0,${Math.min(.5,e*1)})`;ctx.fillRect(0,0,W,H);word(nm()+' 채널',CX,250,64,'#fff',e);word('구독!',CX,400,130,'#ff5a5f',e-.15);word('좋아요!',CX,550,120,'#ffd23f',e-.4);ctx.save();ctx.translate(CX,710);ctx.scale(pop(e-.65),pop(e-.65));emo('👍',0,0,120);ctx.restore()}
- if(k>0&&a<.2&&t<END){ctx.fillStyle=`rgba(255,255,255,${1-a/.2})`;ctx.fillRect(0,0,W,H)}
+ BG[BGS[s.bg].id](OP+k*L+a);ACT[id](a);ctx.restore();CUR=null}
+const cardLines=(c,fb)=>{const l=c.lines.map(x=>x.trim()).filter(Boolean);return l.length?l:fb};
+const lineCol=(c,i)=>{const v=TCOL[c.color].v;return v==='rainbow'?RB[i%RB.length]:v};
+function fitWord(t,x,y,max,col,a){ctx.font=max+'px '+JF;const w=ctx.measureText(t).width*1.12;const z=Math.max(30,Math.min(max,Math.floor(max*(W-60)/Math.max(1,w))));word(t,x,y,z,col,a)}
+function stickers(c,e,t,delay){c.st.forEach((si,j)=>{const[x,y]=SLOTS[j%SLOTS.length],sc=pop(e-delay-j*.08);if(!sc)return;ctx.save();ctx.translate(x,y+Math.sin(t*3+j)*6);ctx.rotate(Math.sin(t*2.5+j*1.3)*.18);ctx.scale(sc,sc);emo(STK[si].i,0,0,84);ctx.restore()})}
+function drawOpening(t){ctx.fillStyle='#ffd23f';ctx.fillRect(0,0,W,H);ctx.save();ctx.translate(CX,620);ctx.rotate(t*.5);ctx.fillStyle='#ffe680';for(let i=0;i<12;i++){ctx.rotate(Math.PI/6);ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(-110,-1300);ctx.lineTo(110,-1300);ctx.fill()}ctx.restore();
+ const sc=pop(t-.1),[,h]=dims(290);ell(CX,840,110*sc,20*sc,'rgba(0,0,0,.18)');ch(CX,840-h*sc/2,290*sc,Math.sin(t*3)*.06);
+ stickers(st.open,t,t,.35);
+ cardLines(st.open,[nm()+'의','이야기!']).forEach((l,i)=>fitWord(l,CX,180+i*120,104,lineCol(st.open,i),t-.2-i*.2))}
+function drawEnding(t){const e=t-END;ctx.fillStyle=`rgba(0,0,0,${Math.min(.72,e*1.5)})`;ctx.fillRect(0,0,W,H);
+ stickers(st.end,e,t,.7);word(nm()+' 채널',CX,170,56,'#fff',e);
+ cardLines(st.end,['구독!','좋아요!','알림설정!']).forEach((l,i)=>fitWord(l,CX,310+i*140,124,lineCol(st.end,i),e-.15-i*.25))}
+function draw(t){ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);
+ if(t<OP){drawOpening(t)}
+ else{const k=Math.min(2,Math.floor((t-OP)/L)),a=t-OP-k*L;drawScene(k,Math.min(a,L+.6));
+  if(t<END)caption(st.scenes[k].cap.trim());else drawEnding(t);
+  if(a<.2&&t<END){ctx.fillStyle=`rgba(255,255,255,${1-a/.2})`;ctx.fillRect(0,0,W,H)}}
  if(t<.25){ctx.fillStyle=`rgba(255,255,255,${1-t/.25})`;ctx.fillRect(0,0,W,H)}}
 
 /* ---------- 단계 화면 ---------- */
-const STEPS=[['✏️','주인공'],['1','시작'],['2','사건'],['3','끝'],['🎬','완성']];
+const STEPS=[['🎬','오프닝'],['1','시작'],['2','사건'],['3','끝'],['🎉','완성']];
 function chipHTML(arr,g,k,v){return arr.map((o,i)=>`<button class="chip" data-g="${g}" data-s="${k}" data-k="${i}" aria-pressed="${v===i}"><span class="i">${o.i}</span>${o.name}</button>`).join('')}
 function renderScenes(){for(let k=0;k<3;k++){const p=document.querySelector(`.pane[data-p="${k+1}"]`),s=st.scenes[k];
- p.innerHTML=`<h2>장면 ${k+1} · ${SC_NAME[k]}</h2><p>${SC_HINT[k]}</p><h3>배경</h3><div class="chips">${chipHTML(BGS,'bg',k,s.bg)}</div><h3>움직임</h3><div class="chips">${chipHTML(ACTS,'act',k,s.act)}</div><h3>자막 한 줄 <small style="font-size:15px">(안 써도 돼요)</small></h3><input class="txt cap" data-s="${k}" maxlength="18" placeholder="${['예: 슈퍼 감자의 하루','예: 앗, 뜨거워!','예: 우주까지 날아갔다!'][k]}" autocomplete="off">`;
- p.querySelector('.cap').value=s.cap}}
+ p.innerHTML=`<h2>장면 ${k+1} · ${SC_NAME[k]}</h2><p>${SC_HINT[k]}</p><div class="box2"><h3>🖍️ 이 장면 그림 <small style="font-size:15px">(안 해도 돼요. 안 하면 오프닝 주인공이 나와요)</small></h3><div class="ed"></div></div><h3>배경</h3><div class="chips">${chipHTML(BGS,'bg',k,s.bg)}</div><h3>움직임</h3><div class="chips">${chipHTML(ACTS,'act',k,s.act)}</div><h3>자막 한 줄 <small style="font-size:15px">(안 써도 돼요)</small></h3><input class="txt cap" data-s="${k}" maxlength="18" placeholder="${['예: 슈퍼 감자의 하루','예: 앗, 뜨거워!','예: 우주까지 날아갔다!'][k]}" autocomplete="off">`;
+ p.querySelector('.cap').value=s.cap;
+ makeEditor(p.querySelector('.ed'),'✅ 이 그림을 이 장면에 쓰기!',c=>{s.img=c;hintSet(`장면 ${k+1} 그림 완성! 왼쪽 화면을 봐요.`);restart()},()=>{s.img=null;hintSet('원래 주인공으로 돌아왔어요.');restart()})}}
 function renderSum(){$('sum').innerHTML=st.scenes.map((s,k)=>`<div><b>${k+1}. ${SC_NAME[k]}</b><span>${BGS[s.bg].i}${ACTS[s.act].i}</span><br>${BGS[s.bg].name} · ${ACTS[s.act].name}</div>`).join('')}
 function renderSteps(){$('steps').innerHTML=STEPS.map(([b,n],i)=>`<button data-step="${i}" ${st.step===i?'aria-current="step"':''}><b>${b}</b>${n}</button>`).join('');
  document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',+p.dataset.p===st.step));
  $('prev').disabled=st.step===0;$('next').style.visibility=st.step===4?'hidden':'visible';$('next').textContent=st.step===3?'완성하러 가기 →':'다음 →';
  if(st.step===4)renderSum();
- hintSet(st.step===0?'지금은 장면 1을 미리 보여줘요.':st.step<4?`장면 ${st.step} 미리보기예요.`:'전체 10초 이야기 미리보기예요.');restart()}
+ hintSet(st.step===0?'오프닝 미리보기예요.':st.step<4?`장면 ${st.step} 미리보기예요.`:'전체 12초 이야기 미리보기예요.');restart()}
 function go(n){if(busy)return;st.step=Math.max(0,Math.min(4,n));renderSteps();window.scrollTo({top:document.querySelector('.panel').offsetTop-10,behavior:'smooth'})}
 $('steps').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.step)});
 $('prev').onclick=()=>go(st.step-1);$('next').onclick=()=>go(st.step+1);
-document.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b||busy)return;const s=st.scenes[+b.dataset.s];s[b.dataset.g]=+b.dataset.k;
+document.addEventListener('click',e=>{const b=e.target.closest('.chip[data-g]');if(!b||busy)return;const s=st.scenes[+b.dataset.s];s[b.dataset.g]=+b.dataset.k;
  for(const x of b.parentElement.children)x.setAttribute('aria-pressed',x===b);restart()});
 document.addEventListener('input',e=>{if(e.target.classList.contains('cap')){st.scenes[+e.target.dataset.s].cap=e.target.value}});
-$('rand').onclick=()=>{if(busy)return;const r=n=>Math.floor(Math.random()*n);st.scenes.forEach((s,k)=>{s.bg=r(BGS.length);s.act=k===0?r(3):r(ACTS.length)});renderScenes();renderSum();restart()};
 function hintSet(t){$('hint').textContent=t}
 
 /* ---------- 미리보기 루프 ---------- */
@@ -294,7 +325,7 @@ let mode='preview',t0=performance.now(),recStart=0,busy=false;
 function restart(){t0=performance.now()}
 function frame(now){let t;
  if(mode==='rec'){t=Math.max(0,(now-recStart)/1000);$('prog').style.width=Math.min(100,t/DUR*100)+'%';if(t>=DUR+.15){finish();t=DUR}}
- else{const e=Math.max(0,(now-t0)/1000);if(st.step===4)t=e%DUR;else{const k=Math.max(0,st.step-1);t=k*L+Math.min(e%(L+.5),L-.001)}}
+ else{const e=Math.max(0,(now-t0)/1000);if(st.step===4)t=e%DUR;else if(st.step===0)t=Math.min(e%(OP+1),OP-.001);else{const k=st.step-1;t=OP+k*L+Math.min(e%(L+.5),L-.001)}}
  draw(Math.min(t,DUR-.001));requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
 if(document.fonts&&document.fonts.load)document.fonts.load('40px Jua').catch(()=>{});
@@ -305,8 +336,9 @@ function getAC(){if(!ac){const A=window.AudioContext||window.webkitAudioContext;
 function sfx(a,o,T){
  const tone=(f,s,d,ty='sine',g=.2,f2)=>{const os=a.createOscillator(),v=a.createGain();os.type=ty;os.frequency.setValueAtTime(f,T+s);if(f2)os.frequency.exponentialRampToValueAtTime(f2,T+s+d);v.gain.setValueAtTime(.0001,T+s);v.gain.exponentialRampToValueAtTime(g,T+s+.02);v.gain.exponentialRampToValueAtTime(.0001,T+s+d);os.connect(v);v.connect(o);os.start(T+s);os.stop(T+s+d+.05)};
  const noise=(s,d,g,hp=800)=>{const n=Math.max(1,Math.floor(a.sampleRate*d)),buf=a.createBuffer(1,n,a.sampleRate),c=buf.getChannelData(0);for(let i=0;i<n;i++)c[i]=Math.random()*2-1;const src=a.createBufferSource();src.buffer=buf;const f=a.createBiquadFilter();f.type='highpass';f.frequency.value=hp;const v=a.createGain();v.gain.setValueAtTime(g,T+s);v.gain.exponentialRampToValueAtTime(.0001,T+s+d);src.connect(f);f.connect(v);v.connect(o);src.start(T+s);src.stop(T+s+d+.05)};
- const mel=[262,330,392,330,294,349,440,349];for(let i=0;i<17;i++)tone(mel[i%8],i*.5,.4,'triangle',.05);for(let i=0;i<9;i++)tone(131,i,.35,'sine',.12);
- st.scenes.forEach((s,k)=>{const b=k*L,id=ACTS[s.act].id;if(k)noise(b,.25,.25,2000);
+ const mel=[262,330,392,330,294,349,440,349];for(let i=0;i<DUR*2;i++)tone(mel[i%8],i*.5,.4,'triangle',.05);for(let i=0;i<DUR;i++)tone(131,i,.35,'sine',.12);
+ [523,659,784,1047].forEach((f,i)=>tone(f,.15+i*.1,.35,'sine',.12));
+ st.scenes.forEach((s,k)=>{const b=OP+k*L,id=ACTS[s.act].id;noise(b,.25,.25,2000);
   if(id==='appear')[1047,1319,1568].forEach((f,i)=>tone(f,b+.2+i*.07,.4,'sine',.12));
   if(id==='bounce')for(let i=0;i<5;i++)tone(200,b+i/1.6,.18,'sine',.25,520);
   if(id==='fly'){noise(b,.5,.2,1500);tone(300,b,2.4,'sawtooth',.04,1200)}
@@ -323,7 +355,7 @@ function sfx(a,o,T){
 let rec=null,stream=null,out=null,chunks=[],blob=null,fname='';
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 function pickMime(){if(!window.MediaRecorder||!MediaRecorder.isTypeSupported)return'';return['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm'].find(m=>MediaRecorder.isTypeSupported(m))||''}
-function lock(on){busy=on;for(const id of['make','rand','prev'])$(id).disabled=on;$('badge').style.display=on&&mode==='rec'?'block':'none'}
+function lock(on){busy=on;for(const id of['make','prev'])$(id).disabled=on;$('badge').style.display=on&&mode==='rec'?'block':'none'}
 $('make').addEventListener('click',async()=>{if(busy)return;lock(true);
  const a=getAC();if(a&&a.state==='suspended'){try{await a.resume()}catch(e){}}
  const cd=$('count');cd.style.display='flex';for(const n of[3,2,1]){cd.textContent=n;if(a){const o=a.createOscillator(),v=a.createGain();o.frequency.value=n===1?1046:784;v.gain.setValueAtTime(.15,a.currentTime);v.gain.exponentialRampToValueAtTime(.0001,a.currentTime+.2);o.connect(v);v.connect(a.destination);o.start();o.stop(a.currentTime+.25)}await sleep(750)}cd.style.display='none';
@@ -333,7 +365,7 @@ $('make').addEventListener('click',async()=>{if(busy)return;lock(true);
   rec=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:4e6}:{});rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};rec.onstop=done;rec.start(250)}catch(e){rec=null}}
  mode='rec';recStart=performance.now();lock(true);hintSet('녹화 중이에요. 화면을 그대로 두세요!');if(a)sfx(a,out,a.currentTime+.02)});
 function finish(){mode='preview';restart();$('prog').style.width='0';if(rec&&rec.state!=='inactive')rec.stop();else done()}
-function done(){if(out)setTimeout(()=>{try{out.disconnect()}catch(e){}},300);if(stream)stream.getTracks().forEach(t=>t.stop());lock(false);hintSet('전체 10초 이야기 미리보기예요.');
+function done(){if(out)setTimeout(()=>{try{out.disconnect()}catch(e){}},300);if(stream)stream.getTracks().forEach(t=>t.stop());lock(false);hintSet('전체 12초 이야기 미리보기예요.');
  if(!rec||!chunks.length){hintSet('이 기기에서는 영상 녹화가 안 돼요. 다른 브라우저나 기기에서 열어 보세요.');return}
  const type=rec.mimeType||chunks[0].type||'video/webm',ext=type.includes('mp4')?'mp4':'webm';blob=new Blob(chunks,{type});
  fname=(nm()+'-이야기').replace(/[^\p{L}\p{N} ._-]/gu,'').replace(/\s+/g,'-')+'.'+ext;
