@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="app-ver" content="2026-12-13-8">
-<script>/* 새 버전이 있으면 자동으로 새로 불러오기 */(function(){var cur='2026-12-13-8';try{fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="app-ver" content="([^"]+)"/);if(m&&m[1]!==cur&&new URLSearchParams(location.search).get('v')!==m[1])location.replace(location.pathname+'?v='+m[1])}).catch(function(){})}catch(e){}})();</script>
+<meta name="app-ver" content="2026-12-14-9">
+<script>/* 새 버전이 있으면 자동으로 새로 불러오기 */(function(){var cur='2026-12-14-9';try{fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="app-ver" content="([^"]+)"/);if(m&&m[1]!==cur&&new URLSearchParams(location.search).get('v')!==m[1])location.replace(location.pathname+'?v='+m[1])}).catch(function(){})}catch(e){}})();</script>
 <title>내 캐릭터 쇼츠 영상 만들기 · 유튜브 수업자료</title>
-<meta name="description" content="초등학생용 12초 이야기 영상 만들기. 직접 그린 그림이나 사진으로 주인공을 만들고, 시작·사건·끝 세 장면으로 쇼츠 영상을 만들어요.">
+<meta name="description" content="초등학생용 이야기 쇼츠 영상 만들기. 직접 그린 그림이나 사진으로 주인공을 만들고, 오프닝·시작·사건·끝 장면으로 쇼츠 영상을 만들어요.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
 <style>
@@ -25,7 +25,7 @@ header div{max-width:1240px;margin:0 auto}
 header h1{margin:0;font-size:clamp(28px,5.5vw,44px);line-height:1.05}
 header p{margin:6px 0 0}
 </style>
-<header><div><p class="eyebrow">🎬 유튜브 수업자료 🎬</p><h1>내 캐릭터 쇼츠 영상 만들기</h1><p class="sub">내가 그린 주인공으로 오프닝 → 시작 → 사건 → 끝,<br>나만의 창의적인 12초 이야기를 만들어요.</p></div></header>
+<header><div><p class="eyebrow">🎬 유튜브 수업자료 🎬</p><h1>내 캐릭터 쇼츠 영상 만들기</h1><p class="sub">내가 그린 주인공으로 오프닝 → 시작 → 사건 → 끝,<br>나만의 창의적인 이야기를 만들어요.</p></div></header>
 
 <style>
 main{max-width:1240px;margin:0 auto;padding:18px 16px 0;display:grid;gap:22px}
@@ -51,7 +51,7 @@ main{max-width:1240px;margin:0 auto;padding:18px 16px 0;display:grid;gap:22px}
 
 <style>
 .panel{display:grid;gap:16px}
-.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
 .steps button{border:3px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font-size:15px;padding:8px 2px;min-height:58px;cursor:pointer;line-height:1.15}
 .steps button b{display:block;font-size:22px;font-weight:400}
 .steps button[aria-current=step]{background:var(--acc);color:#fff;border-color:#1d1a33;box-shadow:3px 3px 0 #1d1a33}
@@ -88,18 +88,20 @@ button:focus-visible,input:focus-visible,label.btn:focus-within{outline:4px soli
   <div class="pane" data-p="0">
     <h2>🎬 오프닝 만들기</h2>
     <p>영상 맨 처음에 나오는 화면이에요. 배경과 제목 글씨, 스티커를 꾸며요.</p>
+    <div class="box2"><h3>🎵 배경음악</h3><div class="chips mus" data-sec="open"></div></div>
     <div class="box2"><h3>🎨 오프닝 배경</h3><div class="chips" id="obg"></div></div>
     <div class="box2"><h3>🔤 오프닝 글씨 <small style="font-size:15px">(한 줄에 하나씩)</small></h3><div id="cardOpen" style="display:grid;gap:10px"></div></div>
   </div>
 
-  <div class="pane" data-p="1"></div><div class="pane" data-p="2"></div><div class="pane" data-p="3"></div>
+  <div class="pane" data-p="1"></div><div class="pane" data-p="2"></div><div class="pane" data-p="3"></div><div class="pane" data-p="4"></div>
 
-  <div class="pane" data-p="4">
+  <div class="pane" data-p="5">
     <h2>🎉 완성하기</h2>
-    <p>오프닝과 세 장면, 끝 인사가 이어진 12초 영상을 만들어요. 왼쪽 화면에는 끝 화면이 보여요.</p>
+    <p>오프닝과 네 장면, 끝 인사가 이어진 영상을 만들어요. 왼쪽 화면에는 끝 화면이 보여요.</p>
+    <div class="box2"><h3>🎵 배경음악</h3><div class="chips mus" data-sec="end"></div></div>
     <div class="box2"><h3>🎨 끝 배경</h3><div class="chips" id="ebg"></div></div>
     <div class="box2"><h3>🔔 마지막 끝 글씨 <small style="font-size:15px">(구독, 좋아요, 알림설정 등)</small></h3><div id="cardEnd" style="display:grid;gap:10px"></div></div>
-    <button class="btn red" id="make" style="min-height:70px;font-size:26px">🎬 12초 영상 만들기</button>
+    <button class="btn red" id="make" style="min-height:70px;font-size:26px">🎬 영상 만들기</button>
   </div>
 
   <style>.nav{position:sticky;bottom:0;background:var(--bg);padding:10px 0 14px;display:flex;gap:10px;border-top:3px dashed var(--line)}.nav .btn{flex:1}</style>
@@ -125,16 +127,16 @@ button:focus-visible,input:focus-visible,label.btn:focus-within{outline:4px soli
 
 <script>
 {
-const W=540,H=960,OP=1.6,L=2.8,END=OP+3*L,DUR=12,CX=270,SY=772,S=250;
+const NS=4,LAST=NS+1,W=540,H=960,OP=1.6,L=2.8,END=OP+NS*L,DUR=END+2,CX=270,SY=772,S=250;
 const EF='"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif',JF='Jua, sans-serif';
 const $=id=>document.getElementById(id);
 const cv=$('cv'),ctx=cv.getContext('2d');
 const BGS=[{id:'park',name:'공원',i:'🌳'},{id:'school',name:'교실',i:'🏫'},{id:'sea',name:'바닷속',i:'🌊'},{id:'space',name:'우주',i:'🌌'},{id:'volcano',name:'화산',i:'🌋'},{id:'snow',name:'눈 오는 밤',i:'❄️'},{id:'city',name:'노을 도시',i:'🌆'},{id:'themepark',name:'놀이공원',i:'🎡'},{id:'candy',name:'캔디 나라',i:'🍭'}];
 const ACTS=[{id:'appear',name:'짜잔 등장',i:'✨'},{id:'bounce',name:'통통 점프',i:'🦘'},{id:'fly',name:'슝 날기',i:'💨'},{id:'giant',name:'쑥쑥 거대화',i:'⬆️'},{id:'clone',name:'분신술',i:'👯'},{id:'dance',name:'신나는 춤',i:'🕺'},{id:'spin',name:'빙글빙글',i:'🌀'},{id:'scared',name:'덜덜 깜짝',i:'😱'},{id:'rain',name:'우르르 비',i:'🌧️'},{id:'magic',name:'펑 사라지기',i:'💥'},{id:'rocket',name:'로켓 발사',i:'🚀'},{id:'zap',name:'번개 파워',i:'⚡'}];
-const SC_NAME=['시작','사건','끝'],SC_HINT=['주인공이 처음 나오는 장면이에요. 어디서 어떻게 등장할까요?','무슨 일이 생길까요? 이야기가 가장 재미있어지는 장면이에요.','이야기를 어떻게 끝낼까요? 깜짝 놀랄 마무리를 골라 봐요.'];
-const st={step:0,char:null,scenes:[{bg:0,act:0,cap:['',''],img:null},{bg:4,act:3,cap:['',''],img:null},{bg:3,act:9,cap:['',''],img:null}],
- open:{pos:{},bg:0,lines:['','',''],ph:['예: 슈퍼 감자의','예: 대모험!','이야기 스타트!'],color:2,st:[3,4]},
- end:{pos:{},bg:3,lines:['구독!','좋아요!','알림설정!'],ph:['예: 구독!','예: 좋아요!','예: 알림설정!'],color:0,st:[0,1,2]}};
+const SC_NAME=['시작','사건 1','사건 2','끝'],SC_HINT=['주인공이 처음 나오는 장면이에요. 어디서 어떻게 등장할까요?','무슨 일이 생길까요? 이야기가 재미있어지기 시작해요.','사건이 더 커져요! 이야기가 가장 재미있어지는 장면이에요.','이야기를 어떻게 끝낼까요? 깜짝 놀랄 마무리를 골라 봐요.'];
+const st={step:0,char:null,scenes:[{bg:0,act:0,cap:['',''],img:null,mus:'happy'},{bg:4,act:3,cap:['',''],img:null,mus:'tense'},{bg:7,act:5,cap:['',''],img:null,mus:'dance'},{bg:3,act:9,cap:['',''],img:null,mus:'mystery'}],
+ open:{mus:'cute',pos:{},bg:0,lines:['','',''],ph:['예: 슈퍼 감자의','예: 대모험!','이야기 스타트!'],color:2,st:[3,4]},
+ end:{mus:'fanfare',pos:{},bg:3,lines:['구독!','좋아요!','알림설정!'],ph:['예: 구독!','예: 좋아요!','예: 알림설정!'],color:0,st:[0,1,2]}};
 const STK=[{i:'👍',n:'좋아요'},{i:'🔔',n:'알림'},{i:'❤️',n:'하트'},{i:'⭐',n:'별'},{i:'🎉',n:'빵빠레'},{i:'🔥',n:'불꽃'},{i:'😎',n:'멋짐'},{i:'🌈',n:'무지개'},{i:'👑',n:'왕관'},{i:'🍀',n:'행운'},{i:'💯',n:'백점'},{i:'🎁',n:'선물'}];
 const TCOL=[{n:'알록달록',v:'rainbow'},{n:'흰색',v:'#ffffff'},{n:'빨강',v:'#ff5a5f'},{n:'노랑',v:'#ffd23f'},{n:'초록',v:'#7cff7a'},{n:'하늘',v:'#5ad1ff'},{n:'분홍',v:'#ff9ff3'},{n:'주황',v:'#ff9f1c'},{n:'보라',v:'#b18cff'},{n:'금색',v:'#ffb703'},{n:'민트',v:'#3ee0c0'},{n:'갈색',v:'#c08552'}];
 const RB=['#ff5a5f','#ffd23f','#5ad1ff','#7cff7a','#ff9ff3'];
@@ -347,29 +349,29 @@ function drawOpening(t){openBG(st.open.bg,t);
 function drawEnding(t){const e=t-END;openBG(st.end.bg,t);
  stickers(st.end,e,t,.6);cardText(st.end,['구독!','좋아요!','알림설정!'],124,140,e,.15,.25);
  if(e<.25){ctx.fillStyle=`rgba(255,255,255,${1-e/.25})`;ctx.fillRect(0,0,W,H)}}
-const editCard=()=>st.step===0?st.open:st.step===4?st.end:null;
+const editCard=()=>st.step===0?st.open:st.step===LAST?st.end:null;
 function drawSel(){const c=editCard();if(!sel||!c||sel.c!==c||mode==='rec')return;const h=hits.find(h=>h.c===c&&h.k===sel.k);if(!h)return;
  ctx.save();ctx.translate(h.x,h.y);ctx.rotate(h.r);ctx.lineWidth=4;ctx.setLineDash([12,8]);ctx.strokeStyle='#fff';ctx.strokeRect(-h.w/2,-h.h/2,h.w,h.h);ctx.strokeStyle='#0071e3';ctx.lineDashOffset=10;ctx.strokeRect(-h.w/2,-h.h/2,h.w,h.h);ctx.restore()}
 function draw(t){hits=[];ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);
  if(t<OP){drawOpening(t)}
- else{const k=Math.min(2,Math.floor((t-OP)/L)),a=t-OP-k*L;drawScene(k,Math.min(a,L+.6));
+ else{const k=Math.min(NS-1,Math.floor((t-OP)/L)),a=t-OP-k*L;drawScene(k,Math.min(a,L+.6));
   if(t<END)caption(st.scenes[k].cap);else drawEnding(t);
   if(a<.2&&t<END){ctx.fillStyle=`rgba(255,255,255,${1-a/.2})`;ctx.fillRect(0,0,W,H)}}
  if(t<.25){ctx.fillStyle=`rgba(255,255,255,${1-t/.25})`;ctx.fillRect(0,0,W,H)}
  drawSel()}
 
 /* ---------- 단계 화면 ---------- */
-const STEPS=[['🎬','오프닝'],['1','시작'],['2','사건'],['3','끝'],['🎉','완성']];
+const STEPS=[['🎬','오프닝'],['1','시작'],['2','사건 1'],['3','사건 2'],['4','끝'],['🎉','완성']];
 function chipHTML(arr,g,k,v){return arr.map((o,i)=>`<button class="chip" data-g="${g}" data-s="${k}" data-k="${i}" aria-pressed="${v===i}"><span class="i">${o.i}</span>${o.name}</button>`).join('')}
-function renderScenes(){for(let k=0;k<3;k++){const p=document.querySelector(`.pane[data-p="${k+1}"]`),s=st.scenes[k];
- p.innerHTML=`<h2>장면 ${k+1} · ${SC_NAME[k]}</h2><p>${SC_HINT[k]}</p><div class="box2"><h3>✏️ 주인공</h3><p>종이에 그린 그림이나 사진을 올리거나, 여기에 바로 그려요.</p><div class="ed"></div></div><h3>배경</h3><div class="chips">${chipHTML(BGS,'bg',k,s.bg)}</div><h3>움직임</h3><div class="chips">${chipHTML(ACTS,'act',k,s.act)}</div><h3>자막 <small style="font-size:15px">(두 줄까지)</small></h3><div class="lines"><input class="txt cap" data-s="${k}" data-n="0" maxlength="18" placeholder="${['예: 슈퍼 감자의 하루','예: 앗, 뜨거워!','예: 우주까지 날아갔다!'][k]}" autocomplete="off"><input class="txt cap" data-s="${k}" data-n="1" maxlength="18" placeholder="둘째 줄" autocomplete="off"></div>`;
+function renderScenes(){for(let k=0;k<NS;k++){const p=document.querySelector(`.pane[data-p="${k+1}"]`),s=st.scenes[k];
+ p.innerHTML=`<h2>장면 ${k+1} · ${SC_NAME[k]}</h2><p>${SC_HINT[k]}</p><div class="box2"><h3>🎵 배경음악</h3><div class="chips mus" data-sec="${k}"></div></div><div class="box2"><h3>✏️ 주인공</h3><p>종이에 그린 그림이나 사진을 올리거나, 여기에 바로 그려요.</p><div class="ed"></div></div><h3>배경</h3><div class="chips">${chipHTML(BGS,'bg',k,s.bg)}</div><h3>움직임</h3><div class="chips">${chipHTML(ACTS,'act',k,s.act)}</div><h3>자막 <small style="font-size:15px">(두 줄까지)</small></h3><div class="lines"><input class="txt cap" data-s="${k}" data-n="0" maxlength="18" placeholder="${['예: 슈퍼 감자의 하루','예: 앗, 뜨거워!','예: 이번엔 춤을 춰 볼까?','예: 우주까지 날아갔다!'][k]}" autocomplete="off"><input class="txt cap" data-s="${k}" data-n="1" maxlength="18" placeholder="둘째 줄" autocomplete="off"></div>`;
  p.querySelectorAll('.cap').forEach(x=>x.value=s.cap[+x.dataset.n]);
  makeEditor(p.querySelector('.ed'),'✅ 이 그림을 주인공으로!',c=>{s.img=c;hintSet(`장면 ${k+1} 주인공 완성! 왼쪽 화면을 봐요.`);restart()},()=>{s.img=null;hintSet('그림을 지웠어요.');restart()})}}
 function renderSteps(){$('steps').innerHTML=STEPS.map(([b,n],i)=>`<button data-step="${i}" ${st.step===i?'aria-current="step"':''}><b>${b}</b>${n}</button>`).join('');
  document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',+p.dataset.p===st.step));sel=null;updBar();
- $('prev').disabled=st.step===0;$('next').style.visibility=st.step===4?'hidden':'visible';$('next').textContent=st.step===3?'완성하러 가기 →':'다음 →';
- hintSet(st.step===0?'오프닝 미리보기예요.':st.step<4?`장면 ${st.step} 미리보기예요.`:'끝 화면 미리보기예요.');restart()}
-function go(n){if(busy)return;st.step=Math.max(0,Math.min(4,n));renderSteps();window.scrollTo({top:document.querySelector('.panel').offsetTop-10,behavior:'smooth'})}
+ $('prev').disabled=st.step===0;$('next').style.visibility=st.step===LAST?'hidden':'visible';$('next').textContent=st.step===NS?'완성하러 가기 →':'다음 →';
+ hintSet(st.step===0?'오프닝 미리보기예요.':st.step<LAST?`장면 ${st.step} 미리보기예요.`:'끝 화면 미리보기예요.');restart()}
+function go(n){if(busy)return;st.step=Math.max(0,Math.min(LAST,n));renderSteps();window.scrollTo({top:document.querySelector('.panel').offsetTop-10,behavior:'smooth'})}
 $('steps').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.step)});
 $('prev').onclick=()=>go(st.step-1);$('next').onclick=()=>go(st.step+1);
 document.addEventListener('click',e=>{const b=e.target.closest('.chip[data-g]');if(!b||busy)return;const s=st.scenes[+b.dataset.s];s[b.dataset.g]=+b.dataset.k;
@@ -385,11 +387,32 @@ function pvSound(from,to){const a=ac;if(pvOut){try{pvOut.disconnect()}catch(e){}
 document.addEventListener('pointerdown',()=>{const a=getAC();if(a&&a.state==='suspended')a.resume().then(()=>{pvKey=''}).catch(()=>{})},true);
 function frame(now){let t;
  if(mode==='rec'){t=Math.max(0,(now-recStart)/1000);$('prog').style.width=Math.min(100,t/DUR*100)+'%';if(t>=DUR+.15){finish();t=DUR}}
- else{const e=Math.max(0,(now-t0)/1000);let from,to,cyc=0;if(st.step===4){t=END+Math.min(e,DUR-END-.001);from=END;to=DUR}else if(st.step===0){t=Math.min(e,OP-.001);from=0;to=OP}else{const k=st.step-1;cyc=Math.floor(e/(L+.5));t=OP+k*L+Math.min(e%(L+.5),L-.001);from=OP+k*L;to=from+L}
-  const key=st.step+':'+t0+':'+cyc;if(key!==pvKey&&ac&&ac.state==='running'){const quick=(st.step===0||st.step===4)&&pvStep===st.step&&now-pvLast<1500&&cyc===0;pvKey=key;if(!quick&&e<.3){pvLast=now;pvStep=st.step;pvSound(from+Math.max(0,e),to)}}}
+ else{const e=Math.max(0,(now-t0)/1000);let from,to,cyc=0;if(st.step===LAST){t=END+Math.min(e,DUR-END-.001);from=END;to=DUR}else if(st.step===0){t=Math.min(e,OP-.001);from=0;to=OP}else{const k=st.step-1;cyc=Math.floor(e/(L+.5));t=OP+k*L+Math.min(e%(L+.5),L-.001);from=OP+k*L;to=from+L}
+  const key=st.step+':'+t0+':'+cyc;if(key!==pvKey&&ac&&ac.state==='running'){const quick=(st.step===0||st.step===LAST)&&pvStep===st.step&&now-pvLast<1500&&cyc===0;pvKey=key;if(!quick&&e<.3){pvLast=now;pvStep=st.step;pvSound(from+Math.max(0,e),to)}}}
  draw(Math.min(t,DUR-.001));requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
 if(document.fonts&&document.fonts.load)document.fonts.load('40px Jua').catch(()=>{});
+
+/* ---------- 배경음악 (WebAudio로 직접 만든 소리) ---------- */
+const MUSIC={
+ happy:{n:'신나는',i:'😄',f(k,s0,d){const A=[60,64,67,72,65,69,72,77,67,71,74,79,60,64,67,72],B=[48,53,55,48];for(let x=0;x<d;x+=.15){const i=Math.round(x/.15);k.tone(k.n(A[i%16]),s0+x,.14,'triangle',.06)}for(let x=0;x<d;x+=.6){k.tone(k.n(B[Math.round(x/.6)%4]),s0+x,.5,'sine',.16);k.hat(s0+x+.3)}}},
+ cute:{n:'귀여운',i:'🧸',f(k,s0,d){const A=[84,88,91,88,86,89,93,89,84,88,91,96];for(let x=0;x<d;x+=.25)k.tone(k.n(A[Math.round(x/.25)%12]),s0+x,.3,'sine',.07);for(let x=0;x<d;x+=.5)k.tone(k.n([60,65,67,60][Math.round(x/.5)%4]),s0+x,.4,'triangle',.08)}},
+ adventure:{n:'모험',i:'🗺️',f(k,s0,d){const M=[67,72,74,76,74,72,71,67];for(let x=0;x<d;x+=.33){const i=Math.round(x/.33);k.tone(k.n([43,50][i%2]),s0+x,.25,'square',.05);k.kick(s0+x);if(i%2)k.snare(s0+x);k.tone(k.n(M[i%8]),s0+x,.3,'sawtooth',.035)}}},
+ tense:{n:'두근두근',i:'😨',f(k,s0,d){for(let x=0;x<d;x+=.2)k.tone(k.n(40),s0+x,.15,'sawtooth',.06);for(let x=0;x<d;x+=.1)k.tone(k.n(x*10%2<1?75:76),s0+x,.08,'square',.02);for(let x=0;x<d;x+=.8){k.kick(s0+x);k.kick(s0+x+.18)}}},
+ mystery:{n:'신비한',i:'🔮',f(k,s0,d){for(let x=0;x<d;x+=1.2)[57,60,64].forEach(m=>k.tone(k.n(m),s0+x,1.3,'sine',.06));const A=[72,74,76,78,80,82];for(let x=0;x<d;x+=.3)k.tone(k.n(A[Math.round(x/.3)%6]),s0+x,.5,'sine',.045)}},
+ epic:{n:'웅장한',i:'🏰',f(k,s0,d){const C=[[48,55,60,64],[45,52,57,60],[41,48,53,57],[43,50,55,59]];for(let x=0;x<d;x+=.8){const c=C[Math.round(x/.8)%4];c.forEach(m=>k.tone(k.n(m),s0+x,.85,'sawtooth',.025));k.tone(k.n(36),s0+x,.5,'sine',.4,k.n(30))}const M=[72,76,79,84,79,76];for(let x=0;x<d;x+=.4)k.tone(k.n(M[Math.round(x/.4)%6]),s0+x,.35,'square',.03)}},
+ comic:{n:'코믹한',i:'🤡',f(k,s0,d){const A=[48,52,55,56,55,52,48,43];for(let x=0;x<d;x+=.25)k.tone(k.n(A[Math.round(x/.25)%8]),s0+x,.12,'square',.05);for(let x=1;x<d;x+=2)k.tone(400,s0+x,.4,'sine',.07,1300)}},
+ calm:{n:'잔잔한',i:'🌙',f(k,s0,d){const A=[64,67,72,71,69,67,65,64];for(let x=0;x<d;x+=.5)k.tone(k.n(A[Math.round(x/.5)%8]),s0+x,.7,'triangle',.06);for(let x=0;x<d;x+=2)k.tone(k.n(48),s0+x,2,'sine',.08)}},
+ fanfare:{n:'축하해!',i:'🎺',f(k,s0,d){const A=[67,72,76,79,76,79,84,84];for(let x=0;x<d;x+=.18){const i=Math.round(x/.18);k.tone(k.n(A[Math.min(i,7)]),s0+x,.2,'sawtooth',.045);if(i%2===0)k.snare(s0+x)}for(let x=0;x<d;x+=.36)k.kick(s0+x)}},
+ dance:{n:'댄스',i:'🪩',f(k,s0,d){const B=[36,36,48,36,39,39,51,39];for(let x=0;x<d;x+=.25){const i=Math.round(x/.25);k.tone(k.n(B[i%8]),s0+x,.2,'sawtooth',.05);if(i%2===0)k.kick(s0+x);else k.hat(s0+x);if(i%4===2)[63,67,70].forEach(m=>k.tone(k.n(m),s0+x,.12,'square',.02))}}},
+ space:{n:'우주',i:'🛸',f(k,s0,d){for(let x=0;x<d;x+=1.4)k.tone(k.n(45),s0+x,1.5,'sine',.1);let r=3;for(let x=0;x<d;x+=.15){r=(r*7+3)%17;k.tone(k.n(76+r),s0+x,.1,'sine',.04)}for(let x=.5;x<d;x+=1.5)k.tone(300,s0+x,.6,'sine',.05,1500)}},
+ none:{n:'없음',i:'🔇',f(){}}
+};
+const MUS_SET={open:['happy','cute','adventure','epic','fanfare','space','none'],scene:['happy','adventure','tense','comic','dance','mystery','none'],end:['fanfare','happy','dance','cute','epic','calm','none']};
+const musOf=sec=>sec==='open'?st.open:sec==='end'?st.end:st.scenes[+sec];
+function renderMusic(){document.querySelectorAll('.chips.mus').forEach(el=>{const sec=el.dataset.sec,set=MUS_SET[sec==='open'||sec==='end'?sec:'scene'],o=musOf(sec);
+ el.innerHTML=set.map(id=>`<button class="chip mc" data-m="${id}" aria-pressed="${o.mus===id}"><span class="i">${MUSIC[id].i}</span>${MUSIC[id].n}</button>`).join('')})}
+document.addEventListener('click',e=>{const b=e.target.closest('.mc');if(!b||busy)return;const el=b.parentElement;musOf(el.dataset.sec).mus=b.dataset.m;for(const x of el.children)x.setAttribute('aria-pressed',x===b);getAC();if(ac&&ac.state==='suspended')ac.resume();pvStep=-1;restart()});
 
 /* ---------- 소리 ---------- */
 let ac=null;
@@ -397,7 +420,8 @@ function getAC(){if(!ac){const A=window.AudioContext||window.webkitAudioContext;
 function sfx(a,o,T,from=0,to=99){const inW=s=>s>=from&&s<to;
  const tone=(f,s,d,ty='sine',g=.2,f2)=>{if(!inW(s))return;const os=a.createOscillator(),v=a.createGain();os.type=ty;os.frequency.setValueAtTime(f,T+s);if(f2)os.frequency.exponentialRampToValueAtTime(f2,T+s+d);v.gain.setValueAtTime(.0001,T+s);v.gain.exponentialRampToValueAtTime(g,T+s+.02);v.gain.exponentialRampToValueAtTime(.0001,T+s+d);os.connect(v);v.connect(o);os.start(T+s);os.stop(T+s+d+.05)};
  const noise=(s,d,g,hp=800)=>{if(!inW(s))return;const n=Math.max(1,Math.floor(a.sampleRate*d)),buf=a.createBuffer(1,n,a.sampleRate),c=buf.getChannelData(0);for(let i=0;i<n;i++)c[i]=Math.random()*2-1;const src=a.createBufferSource();src.buffer=buf;const f=a.createBiquadFilter();f.type='highpass';f.frequency.value=hp;const v=a.createGain();v.gain.setValueAtTime(g,T+s);v.gain.exponentialRampToValueAtTime(.0001,T+s+d);src.connect(f);f.connect(v);v.connect(o);src.start(T+s);src.stop(T+s+d+.05)};
- const mel=[262,330,392,330,294,349,440,349];for(let i=0;i<DUR*2;i++)tone(mel[i%8],i*.5,.4,'triangle',.05);for(let i=0;i<DUR;i++)tone(131,i,.35,'sine',.12);
+ const kit={tone,noise,n:m=>440*2**((m-69)/12),kick:s=>tone(150,s,.16,'sine',.45,45),hat:s=>noise(s,.04,.1,7000),snare:s=>noise(s,.12,.22,1500)};
+ const sec=[[st.open.mus,0,OP],...st.scenes.map((s,k)=>[s.mus,OP+k*L,L]),[st.end.mus,END,DUR-END]];sec.forEach(([m,s0,d])=>{if(MUSIC[m])MUSIC[m].f(kit,s0,d)});
  [523,659,784,1047].forEach((f,i)=>tone(f,.15+i*.1,.35,'sine',.12));
  st.scenes.forEach((s,k)=>{const b=OP+k*L,id=ACTS[s.act].id;noise(b,.25,.25,2000);
   if(id==='appear')[1047,1319,1568].forEach((f,i)=>tone(f,b+.2+i*.07,.4,'sine',.12));
@@ -428,7 +452,7 @@ $('make').addEventListener('click',async()=>{if(busy)return;lock(true);
   rec=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:4e6}:{});rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};rec.onstop=done;rec.start(250)}catch(e){rec=null}}
  mode='rec';recStart=performance.now();lock(true);hintSet('녹화 중이에요. 화면을 그대로 두세요!');if(a)sfx(a,out,a.currentTime+.02)});
 function finish(){mode='preview';restart();$('prog').style.width='0';if(rec&&rec.state!=='inactive')rec.stop();else done()}
-function done(){if(out)setTimeout(()=>{try{out.disconnect()}catch(e){}},300);if(stream)stream.getTracks().forEach(t=>t.stop());lock(false);hintSet('전체 12초 이야기 미리보기예요.');
+function done(){if(out)setTimeout(()=>{try{out.disconnect()}catch(e){}},300);if(stream)stream.getTracks().forEach(t=>t.stop());lock(false);hintSet('끝 화면 미리보기예요.');
  if(!rec||!chunks.length){hintSet('이 기기에서는 영상 녹화가 안 돼요. 다른 브라우저나 기기에서 열어 보세요.');return}
  const type=rec.mimeType||chunks[0].type||'video/webm',ext=type.includes('mp4')?'mp4':'webm';blob=new Blob(chunks,{type});
  fname=(nm()+'-이야기').replace(/[^\p{L}\p{N} ._-]/gu,'').replace(/\s+/g,'-')+'.'+ext;
@@ -467,7 +491,7 @@ const resize=f=>{const p=selPos();if(p)p.s=Math.max(.3,Math.min(3.5,p.s*f))};
 $('szUp').onclick=()=>resize(1.15);const turn=d=>{const p=selPos();if(p)p.r=(p.r||0)+d};$('rtL').onclick=()=>turn(-Math.PI/12);$('rtR').onclick=()=>turn(Math.PI/12);$('szDn').onclick=()=>resize(.87);
 $('szReset').onclick=()=>{const c=editCard();if(!c)return;if(sel&&sel.c===c)delete c.pos[sel.k];else c.pos={}};
 $('snd').onclick=()=>{soundOn=!soundOn;$('snd').textContent=soundOn?'🔊 미리보기 소리 켜짐':'🔇 미리보기 소리 꺼짐';if(!soundOn&&pvOut){try{pvOut.disconnect()}catch(e){}pvOut=null}else{getAC();if(ac&&ac.state==='suspended')ac.resume();pvKey='';restart()}};
-renderScenes();renderSteps();
+renderScenes();renderMusic();renderSteps();
 }
 </script>
 <style>
